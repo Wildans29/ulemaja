@@ -1,0 +1,19 @@
+.section { padding: clamp(4rem,8vw,8rem) max(6vw,calc((100% - 56rem)/2)); scroll-margin-top: 6rem; background: var(--paper,var(--eternal-ivory,#faf7ed)); color: var(--ink,var(--eternal-forest,#29382c)); overflow-wrap: anywhere; }
+.section header { text-align: center; max-width: 36rem; margin: 0 auto 2rem; }
+.section header small { letter-spacing: .23em; }
+.section header h2 { font: 400 clamp(2.6rem,6vw,4.6rem)/1.15 var(--display,Georgia,serif); margin: .3em 0; }
+.section header p { margin: 1rem 0; }
+.section details { border-block-start: 1px solid currentColor; padding: .5rem 0; }
+.section summary { cursor: pointer; padding: .85rem .25rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; }
+.card { padding: clamp(1.3rem,4vw,2.3rem); background: var(--gift-surface,linear-gradient(120deg,var(--accent,#d7c49f),var(--paper,#f4efdf))); color: var(--gift-text,var(--ink,#263b32)); border: 1px solid var(--gift-border,#aa9871); border-radius: 1rem; min-width: 0; }
+.card h3 { font: 600 1.25rem/1.4 var(--display,Georgia,serif); }
+.card address { white-space: pre-line; font-style: normal; margin: 1rem 0; }
+.card .number { font: 500 clamp(1.2rem,4vw,1.7rem)/1.4 ui-monospace,monospace; margin-top: 1rem; }
+.chip { float: right; width: 2.1rem; height: 1.6rem; border-radius: .4rem; border: 1px solid #897855; background: linear-gradient(100deg,#ab945d,#efdfb8,#ae945e); }
+.card button { min-height: 44px; border: 1px solid currentColor; border-radius: .4rem; padding: .5rem .9rem; margin-top: 1rem; cursor: pointer; }
+.section :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .section details[open] > :not(summary) { animation: appear .25s ease-out; }
+  @keyframes appear { from { opacity: .3; transform: translateY(.25rem); } }
+}

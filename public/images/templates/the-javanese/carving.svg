@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#b89450">
+  <g id="tendril"><path d="M4 58V4h54M9 51V9h42M8 33q3-15 16-16 10 0 7 7-3 6-8 1 5 0 3-3-6-3-12 9"/>
+  <path d="M15 15q0-6-6-6 0 6 6 6Zm24-6q7 1 11 7-9 1-11-7Z" fill="#8b6d38"/></g>
+  <use href="#tendril" transform="rotate(180 32 32)"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Rumah kaca dan daun tropis dalam poster botani">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#183729" stroke-opacity=".15"/>
+    </pattern>
+    <g id="frond" fill="#183729">
+      <path d="M0 0Q-2-82 0-164" fill="none" stroke="#183729" stroke-width="4"/>
+      <path d="M0-24Q-40-28-57-72Q-14-68 0-24Zm0-33Q34-60 50-106Q10-96 0-57Zm0-20Q-31-87-40-123Q-8-111 0-77Zm0-32Q24-125 25-153Q4-143 0-109Zm0-23Q-18-151-13-175Q2-158 0-132Z"/>
+    </g>
+  </defs>
+  <rect width="480" height="480" fill="#d8f489"/>
+  <rect width="480" height="480" fill="url(#grid)"/>
+  <circle cx="333" cy="167" r="59" fill="#efa987"/>
+  <path d="M87 371V218a153 153 0 01306 0v153Z" fill="#f5f5ea" fill-opacity=".5"/>
+  <g fill="none" stroke="#264e38" stroke-width="3">
+    <path d="M87 371V218a153 153 0 01306 0v153ZM109 370V218a131 131 0 01262 0v152M240 66v304M89 216h303M90 291h303"/>
+    <path d="M166 370V215q0-91 74-149 74 58 74 149v155"/>
+  </g>
+  <path d="M0 359q119-68 230 1t250-15v135H0Z" fill="#78a477"/>
+  <use href="#frond" transform="translate(54 423) rotate(23) scale(1.35)"/>
+  <use href="#frond" transform="translate(100 417) rotate(52) scale(.85)"/>
+  <use href="#frond" transform="translate(415 430) rotate(-27) scale(1.1)"/>
+  <path d="M0 415q107-56 217-18t263-18v101H0Z" fill="#264e38"/>
+</svg>

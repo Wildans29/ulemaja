@@ -1,0 +1,278 @@
+/* =========================================================
+   ULEMAJA — THE ETERNAL
+   LUXURY BOTANICAL INVITATION DESIGN SYSTEM
+========================================================= */
+
+.eternal {
+  --eternal-ivory: #f8f5ec;
+  --eternal-forest: #263b32;
+  --eternal-deep: #1c3028;
+  --eternal-sage: #a8b49b;
+  --eternal-gold: #b99a69;
+  --eternal-muted: #827d70;
+  --eternal-border: #ded2bb;
+}
+
+/* Botanical section backgrounds */
+:where(.eternal) .botanical-decoration {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:where(.eternal) .luxury-paper {
+  background-color: var(--eternal-ivory);
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(185, 154, 105, 0.15), transparent 40%), radial-gradient(ellipse at 100% 100%, rgba(168, 180, 155, 0.2), transparent 45%), linear-gradient(135deg, #fcfaf4, #f4f0e5 55%, #f9f6ed);
+}
+
+:where(.eternal) .luxury-champagne {
+  background-color: #efe6d7;
+  background-image: radial-gradient(ellipse at 10% 10%, rgba(255, 255, 255, 0.9), transparent 40%), radial-gradient(ellipse at 90% 90%, rgba(185, 154, 105, 0.22), transparent 45%), linear-gradient(145deg, #f7f0e4, #e9decc, #f8f3e9);
+}
+
+:where(.eternal) .luxury-sage {
+  background-color: #e9ebdd;
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.85), transparent 45%), radial-gradient(ellipse at 100% 100%, rgba(168, 180, 155, 0.3), transparent 45%), linear-gradient(135deg, #f2f1e7, #e1e7da, #f8f5ec);
+}
+
+:where(.eternal) .luxury-dark {
+  background-color: var(--eternal-forest);
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(185, 154, 105, 0.2), transparent 42%), radial-gradient(ellipse at 100% 100%, rgba(115, 139, 117, 0.2), transparent 48%), linear-gradient(135deg, #1c3028, #263b32 55%, #304638);
+}
+
+/* Subtle paper grain */
+:where(.eternal) .paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: repeating-linear-gradient(0deg, rgba(100, 80, 50, 0.025) 0, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(100, 80, 50, 0.02) 0, transparent 1px, transparent 4px);
+}
+
+/* Typography */
+:where(.eternal) .botanical-eyebrow {
+  color: #76613f;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+:where(.eternal) .botanical-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+
+/* Decorative divider */
+:where(.eternal) .botanical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 30px auto;
+  color: var(--eternal-gold);
+}
+
+:where(.eternal) .botanical-divider::before,
+:where(.eternal) .botanical-divider::after {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--eternal-gold));
+}
+
+:where(.eternal) .botanical-divider::after {
+  transform: rotate(180deg);
+}
+
+/* Premium cards */
+:where(.eternal) .botanical-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(185, 154, 105, 0.42);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 12px 35px rgba(38, 59, 50, 0.045);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+:where(.eternal) .botanical-card:focus-within {
+  border-color: rgba(185, 154, 105, 0.8);
+  box-shadow: 0 20px 45px rgba(38, 59, 50, 0.09);
+}
+
+/* Photo frames */
+:where(.eternal) .botanical-photo-frame {
+  position: relative;
+  padding: 9px;
+  border: 1px solid rgba(185, 154, 105, 0.65);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+:where(.eternal) .botanical-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Guestbook paper cards */
+:where(.eternal) .botanical-wish {
+  border: 1px solid #e2d7c4;
+  background: linear-gradient(145deg, #fffefa, #f6f1e7);
+  box-shadow: 0 8px 25px rgba(38, 59, 50, 0.04);
+}
+
+/* Scroll reveal */
+:where(.eternal) .reveal-on-scroll.is-visible {
+  animation: botanicalNumber .65s ease-out;
+}
+
+/* Countdown number animation */
+@keyframes botanicalNumber {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Invitation-specific responsive adjustments */
+@media (max-width: 640px) {
+
+
+  :where(.eternal) .botanical-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  :where(.eternal) .botanical-divider {
+    margin: 24px auto;
+  }
+
+  :where(.eternal) .botanical-divider::before,
+  :where(.eternal) .botanical-divider::after {
+    width: 40px;
+  }
+
+}
+
+:where(.eternal) .botanical-ornament {
+  position: absolute;
+  z-index: 0;
+  width: clamp(150px, 25vw, 330px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.55;
+  filter: saturate(0.82);
+}
+
+:where(.eternal) .botanical-ornament--top-right {
+  top: -30px;
+  right: -45px;
+  transform: rotate(12deg);
+}
+
+:where(.eternal) .botanical-ornament--bottom-left {
+  bottom: -65px;
+  left: -50px;
+  transform: rotate(180deg) scaleX(-1);
+}
+
+:where(.eternal) .eternal-cover {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 28%, #384c3d, #1c3028 68%);
+}
+
+:where(.eternal) .eternal-sprig {
+  display: inline-block;
+  width: 1.5em;
+  height: auto;
+  vertical-align: middle;
+}
+
+.eternal .botanical-heading { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.eternal h1 { font-size: clamp(3.6rem, 8vw, 6rem); }
+.eternal :focus-visible { outline: 2px solid #977338; outline-offset: 3px; }
+.eternal section:not(.eternal-cover), .eternal footer {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+:where(.eternal) .eternal-hero-print { box-shadow: 0 1rem 3rem #263b321a; }
+.eternal nav ~ button { bottom: max(1rem, env(safe-area-inset-bottom)); }
+.eternal nav a[aria-current] { color: #634c2d; text-decoration: underline; text-underline-offset: 6px; }
+.eternal .eternal-gallery > button:first-child,
+.eternal .eternal-gallery > button:last-child {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+}
+:where(.eternal) .eternal-music-note {
+  position: fixed;
+  right: 1rem;
+  bottom: 5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: min(19rem, 90vw);
+  padding: .75rem 1rem;
+  background: #faf7ef;
+  border: 1px solid var(--eternal-gold);
+  font-size: .85rem;
+}
+:where(.eternal) .eternal-music-note button { min-width: 44px; min-height: 44px; }
+@media (min-width: 768px) {
+  .eternal .eternal-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .eternal .eternal-gallery > button { height: clamp(12rem, 23vw, 18rem); width: 100%; }
+}
+@media (max-width: 767px) {
+  .eternal form :is(input, select, textarea) { font-size: 1rem; }
+  .eternal .eternal-cover h1 { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eternal nav ~ button ~ section:first-of-type { animation: botanicalNumber .55s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eternal *, .eternal *::before, .eternal *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .eternal .botanical-card:hover, .eternal .botanical-wish:hover, .eternal button:hover, :where(.eternal) .eternal-gallery button:hover img { transform: none; scale: 1; }
+}
+
+:where(.eternal) .luxury-dark .botanical-ornament {
+  opacity: 0.38;
+}
+
+@media (max-width: 640px) {
+  :where(.eternal) .botanical-ornament {
+    width: 175px;
+    opacity: 0.35;
+  }
+
+  :where(.eternal) .luxury-dark .botanical-ornament {
+    opacity: 0.28;
+  }
+
+  :where(.eternal) .botanical-ornament--top-right {
+    top: -25px;
+    right: -55px;
+  }
+
+  :where(.eternal) .botanical-ornament--bottom-left {
+    bottom: -40px;
+    left: -60px;
+  }
+}
+

@@ -1,0 +1,102 @@
+import { allVisible, defaultRSVP, type InvitationData } from "../../types";
+import { demoGift } from "../../shared/demoGift";
+
+const gallery = [
+  {
+    "src": "/images/templates/the-cinematic/gallery-01.webp",
+    "title": "Bersama",
+    "alt": "Studi ilustrasi pasangan berdampingan, A Film in Six Stills."
+  },
+  {
+    "src": "/images/templates/the-cinematic/gallery-02.webp",
+    "title": "Potret Nara",
+    "alt": "Studi ilustrasi siluet mempelai perempuan, A Film in Six Stills."
+  },
+  {
+    "src": "/images/templates/the-cinematic/gallery-03.webp",
+    "title": "Potret Dimas",
+    "alt": "Studi ilustrasi siluet mempelai laki-laki, A Film in Six Stills."
+  },
+  {
+    "src": "/images/templates/the-cinematic/gallery-04.webp",
+    "title": "Ruang perayaan",
+    "alt": "Studi ilustrasi panorama tempat perayaan, A Film in Six Stills."
+  },
+  {
+    "src": "/images/templates/the-cinematic/gallery-05.webp",
+    "title": "Sepasang cincin",
+    "alt": "Studi ilustrasi dua cincin beririsan, A Film in Six Stills."
+  },
+  {
+    "src": "/images/templates/the-cinematic/gallery-06.webp",
+    "title": "Langkah berdua",
+    "alt": "Studi ilustrasi pasangan di kejauhan, A Film in Six Stills."
+  }
+];
+
+export const demo: InvitationData = {
+  "templateId": "the-cinematic",
+  "metadata": {
+    "name": "The Cinematic",
+    "category": "Cinematic Editorial",
+    "subject": "Dimas & Nara",
+    "intro": "Sebuah kisah dalam enam adegan",
+    "story": "Banyak jalan membawa kami ke sini. Saat bab berikutnya dimulai, kami ingin Anda ikut berada di dalam cerita."
+  },
+  "theme": {
+    "name": "A Film in Six Stills",
+    "paper": "#101114",
+    "ink": "#F0EDE7",
+    "accent": "#A69B8B",
+    "displayFont": "Georgia, serif"
+  },
+  "eventDate": "2027-02-20T09:00:00+07:00",
+  "timeZone": "Asia/Jakarta",
+  "people": [
+    {
+      "name": "Nara",
+      "shortName": "Nara",
+      "role": "Mempelai perempuan",
+      "portrait": gallery[1]
+    },
+    {
+      "name": "Dimas",
+      "shortName": "Dimas",
+      "role": "Mempelai laki-laki",
+      "portrait": gallery[2]
+    }
+  ],
+  "coupleImage": gallery[0],
+  "schedules": [
+    {
+      "title": "Upacara pernikahan",
+      "time": "09.00 WIB"
+    },
+    {
+      "title": "Jamuan keluarga",
+      "time": "11.00 WIB"
+    }
+  ],
+  "venue": {
+    "name": "Pantai Parangtritis",
+    "city": "Yogyakarta",
+    "address": "Pantai Parangtritis, Yogyakarta",
+    "mapQuery": "Pantai Parangtritis, Yogyakarta"
+  },
+  "guest": {
+    "name": "Tamu Undangan"
+  },
+  "cover": gallery[5],
+  "galleryTitle": "Enam lembar kenangan",
+  gallery,
+  "quote": "Dari semua adegan, aku memilih tinggal di sisimu.",
+  "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
+  "music": {
+    "src": "",
+    "loop": true
+  },
+  "guestbook": {
+    "initialEntries": []
+  },
+  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+};

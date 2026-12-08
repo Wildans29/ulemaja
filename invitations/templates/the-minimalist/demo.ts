@@ -1,0 +1,102 @@
+import { allVisible, defaultRSVP, type InvitationData } from "../../types";
+import { demoGift } from "../../shared/demoGift";
+
+const gallery = [
+  {
+    "src": "/images/templates/the-minimalist/gallery-01.webp",
+    "title": "Bersama",
+    "alt": "Studi ilustrasi pasangan berdampingan, Monochrome Editorial."
+  },
+  {
+    "src": "/images/templates/the-minimalist/gallery-02.webp",
+    "title": "Potret Anisa",
+    "alt": "Studi ilustrasi siluet mempelai perempuan, Monochrome Editorial."
+  },
+  {
+    "src": "/images/templates/the-minimalist/gallery-03.webp",
+    "title": "Potret Raka",
+    "alt": "Studi ilustrasi siluet mempelai laki-laki, Monochrome Editorial."
+  },
+  {
+    "src": "/images/templates/the-minimalist/gallery-04.webp",
+    "title": "Ruang perayaan",
+    "alt": "Studi ilustrasi panorama tempat perayaan, Monochrome Editorial."
+  },
+  {
+    "src": "/images/templates/the-minimalist/gallery-05.webp",
+    "title": "Sepasang cincin",
+    "alt": "Studi ilustrasi dua cincin beririsan, Monochrome Editorial."
+  },
+  {
+    "src": "/images/templates/the-minimalist/gallery-06.webp",
+    "title": "Langkah berdua",
+    "alt": "Studi ilustrasi pasangan di kejauhan, Monochrome Editorial."
+  }
+];
+
+export const demo: InvitationData = {
+  "templateId": "the-minimalist",
+  "metadata": {
+    "name": "The Minimalist",
+    "category": "Modern Minimalist",
+    "subject": "Raka & Anisa",
+    "intro": "Ruang di antara kita",
+    "story": "Di antara garis kota dan langkah kecil sehari-hari, kami menemukan rumah pada satu sama lain."
+  },
+  "theme": {
+    "name": "Monochrome Editorial",
+    "paper": "#F8F7F4",
+    "ink": "#171717",
+    "accent": "#D8D5CF",
+    "displayFont": "system-ui, sans-serif"
+  },
+  "eventDate": "2027-02-20T09:00:00+07:00",
+  "timeZone": "Asia/Jakarta",
+  "people": [
+    {
+      "name": "Anisa",
+      "shortName": "Anisa",
+      "role": "Mempelai perempuan",
+      "portrait": gallery[1]
+    },
+    {
+      "name": "Raka",
+      "shortName": "Raka",
+      "role": "Mempelai laki-laki",
+      "portrait": gallery[2]
+    }
+  ],
+  "coupleImage": gallery[0],
+  "schedules": [
+    {
+      "title": "Upacara pernikahan",
+      "time": "09.00 WIB"
+    },
+    {
+      "title": "Jamuan keluarga",
+      "time": "11.00 WIB"
+    }
+  ],
+  "venue": {
+    "name": "Kebun Raya Bogor",
+    "city": "Bogor",
+    "address": "Kebun Raya Bogor, Bogor",
+    "mapQuery": "Kebun Raya Bogor, Bogor"
+  },
+  "guest": {
+    "name": "Tamu Undangan"
+  },
+  "cover": gallery[5],
+  "galleryTitle": "Enam lembar kenangan",
+  gallery,
+  "quote": "Bersamamu, yang sederhana terasa cukup.",
+  "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
+  "music": {
+    "src": "",
+    "loop": true
+  },
+  "guestbook": {
+    "initialEntries": []
+  },
+  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+};
