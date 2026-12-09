@@ -1,8 +1,26 @@
 import Link from "next/link";
-import Image from "next/image";
-import { getTemplate } from "../../../invitations/registry";
+import { BrandMark } from "../../../components/BrandMark";
+import { calendarEvent, streamUrl } from "../../../invitations/shared/experience";
+import type { Metadata } from "next";
+import { catalogItems, getTemplate } from "../../../invitations/registry";
+import { DualPhoneMockup } from "../../../components/templates/DualPhoneMockup";
+import { PreviewSwitch } from "../../../components/templates/PreviewSwitch";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+
+export function generateStaticParams() {
+  return catalogItems().map(({slug})=>({slug}));
+}
+
+export async function generateMetadata({params}: PageProps<"/templates/[slug]">): Promise<Metadata> {
+  const item = getTemplate((await params).slug);
+  if (!item) notFound();
+  const title = `${item.name} — ${item.category}`;
+  return {title, description:item.description, alternates:{canonical:item.previewRoute}, openGraph:{
+    title, description:item.description, url:item.previewRoute, siteName:"ULEMAJA", locale:"id_ID", type:"website",
+    images:[{url:item.preview.desktopImage,width:1200,height:630,alt:`Pratinjau ${item.name}`}],
+  }};
+}
 
 export default function TemplatePreview({ params }: { params: Promise<{ slug: string }> }) {
   return (
@@ -24,6 +42,15 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
   const template = getTemplate(slug);
   if (!template) notFound();
   const formattedPrice = template.priceValue === null ? "Belum ditetapkan" : template.priceValue ? `Rp ${template.priceValue.toLocaleString("id-ID")}` : "Gratis";
+  const data = template.defaultData;
+  const features = [
+    ["Desain responsif",true], ["Galeri interaktif",data.visible.gallery && data.gallery.length],
+    ["Informasi acara",data.visible.events], ["Google Maps",data.visible.maps], ["Konfirmasi RSVP",data.visible.rsvp],
+    ["Wedding Gift",data.weddingGift?.enabled && data.visible.weddingGift !== false], ["Ucapan tamu",data.visible.guestbook],
+    ["Love Story",data.loveStory?.enabled && data.loveStory.milestones.length],
+    ["Save the Date",calendarEvent(data)], ["Dress code",data.dressCode?.enabled], ["Siaran",streamUrl(data)],
+    ["Undangan personal",data.personalization?.enabled], ["Bagikan undangan",data.sharing?.enabled],
+  ] as const;
 
   return (
     <main className="min-h-screen bg-[#F8F6F0] text-[#263B32]">
@@ -32,7 +59,7 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
       <header className="sticky top-0 z-40 border-b border-[#E8E2D7] bg-[#F8F6F0]/95 backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-5 md:px-10">
           <Link href="/" className="font-serif text-2xl font-bold tracking-[3px]">
-            ULEMAJA<span className="text-[#B99A69]">.</span>
+            <BrandMark/>ULEMAJA<span className="text-[#B99A69]">.</span>
             <span className="mt-1 block font-sans text-[8px] font-normal tracking-[3px]">DIGITAL INVITATION</span>
           </Link>
 
@@ -62,18 +89,8 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
         {/* TEMPLATE VISUAL */}
 
         <div>
-          <div className="relative flex min-h-[540px] items-center justify-center overflow-hidden p-8 md:min-h-[680px]" style={{ backgroundColor: template.background }}>
-            <span className="absolute left-5 top-5 bg-white/90 px-4 py-2 text-[9px] tracking-[2px] text-[#263B32]">{template.label}</span>
-
-            <figure className="w-[84%] max-w-[370px] shadow-xl">
-              <Image width={400} height={500} sizes="(max-width: 480px) 66vw, 370px" src={template.thumbnail.src} alt={template.thumbnail.alt} className="h-auto w-full" />
-              {template.id !== 1 && <figcaption className="bg-[#faf7ef] px-2 py-3 text-center font-serif">{template.defaultData.metadata.subject}</figcaption>}
-            </figure>
-
-            <div className="absolute bottom-5 right-5 text-[8px] tracking-[2px] text-[#77776D]">ULEMAJA COLLECTION</div>
-          </div>
-
-          <p className="mt-4 text-center text-[9px] tracking-[2px] text-[#999386]">TEMPLATE PREVIEW · ILUSTRASI DESAIN</p>
+          <PreviewSwitch desktop={template.preview.desktopImage} name={template.name}><DualPhoneMockup design={template} featured/></PreviewSwitch>
+          <p className="mt-4 text-center text-xs text-stone-600">Pratinjau dari demo {template.name}</p>
         </div>
 
         {/* TEMPLATE INFORMATION */}
@@ -101,7 +118,7 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
             <p className="mb-5 text-[10px] tracking-[2px] text-[#92846B]">FITUR TEMPLATE</p>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {["Desain responsif", "Galeri interaktif", "Informasi acara", "Google Maps", "Konfirmasi RSVP", "Wedding Gift", "Ucapan tamu"].map((feature) => (
+              {features.filter(([,show])=>show).map(([feature]) => (
                 <div key={feature} className="flex items-center gap-3 text-xs text-[#66685F]">
                   <span className="text-[#B99A69]">✦</span>
                   {feature}
@@ -123,7 +140,9 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
         </div>
       </section>
 
-      {/* FOOTER */}
+      <section className="mx-auto max-w-[1200px] px-5 py-8"><h2 className="font-serif text-2xl">Pilihan lain dari koleksi</h2>
+        <div className="mt-3 flex flex-wrap gap-3">{catalogItems().filter(item=>item.id!==template.id).slice(0,3).map(item=><Link key={item.id} className="rounded-full border px-5 py-3 text-sm" href={item.previewRoute}>{item.name} ↗</Link>)}</div>
+      </section>
 
       <footer className="mt-8 bg-[#202F29] px-5 py-12 text-center text-[#E8DFD0]">
         <p className="font-serif text-3xl tracking-[4px]">ULEMAJA.</p>

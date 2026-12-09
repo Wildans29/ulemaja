@@ -49,6 +49,9 @@
 .foot { display:flex; justify-content:space-between; align-items:start; gap:2rem; font-size:.85rem; }
 .foot nav { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1rem; }
 .foot strong { font:1.6rem Georgia,serif; }
+.foot a { display:inline-flex; align-items:center; min-height:44px; }
+.hero h1 { text-wrap:balance; }
+.heroCopy { min-width:0; }
 @media(max-width:760px) {
   .desktop { display:none; }
   .mobile { display:block; margin-left:auto; }

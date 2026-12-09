@@ -103,7 +103,7 @@ async function capture(page, base, slug) {
   await page.send("Page.navigate", { url: base + pathname });
   await page.wait(`location.pathname === ${JSON.stringify(pathname)} && document.readyState === "complete" && document.querySelector('[data-showcase="cover"]')?.getBoundingClientRect().height > 0`);
 
-  async function screenshot() {
+  async function screenshot(format = "webp") {
     await page.evaluate(`(async () => {
       await document.fonts.ready;
       const visible = [...document.images].filter(image => {
@@ -113,7 +113,7 @@ async function capture(page, base, slug) {
       await Promise.all(visible.map(image => image.decode()));
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     })()`);
-    const shot = await page.send("Page.captureScreenshot", { format: "webp", quality: 88 });
+    const shot = await page.send("Page.captureScreenshot", { format, quality: 88 });
     return Buffer.from(shot.data, "base64");
   }
 
@@ -127,19 +127,24 @@ async function capture(page, base, slug) {
   })()`);
   await page.evaluate(`document.querySelector('[data-showcase="content"]').scrollIntoView({behavior:"instant"})`);
   const content = await screenshot();
+  await page.send("Emulation.setDeviceMetricsOverride", {width:1200,height:630,deviceScaleFactor:1,mobile:false});
+  await page.evaluate(`document.querySelector('[data-showcase="content"]').scrollIntoView({behavior:"instant"})`);
+  const desktop = await screenshot("jpeg");
+  await page.send("Emulation.setDeviceMetricsOverride", {width,height,deviceScaleFactor:1,mobile:true});
   const directory = path.join("public/images/templates", slug);
   const stage = await mkdtemp(path.join(directory, ".capture-"));
   try {
     for (const [name, bytes] of [["cover", cover], ["content", content]]) {
       await writeFile(path.join(stage, `preview-${name}.webp`), bytes);
     }
-    for (const name of ["preview-cover.webp", "preview-content.webp"]) {
+    await writeFile(path.join(stage,"preview-desktop.jpg"),desktop);
+    for (const name of ["preview-cover.webp", "preview-content.webp", "preview-desktop.jpg"]) {
       await rename(path.join(stage, name), path.join(directory, name));
     }
   } finally {
     await rm(stage, { recursive: true, force: true });
   }
-  console.log(`${slug}: 2 WebP (${width} × ${height})`);
+  console.log(`${slug}: 2 WebP (${width} × ${height}) + desktop JPEG (1200 × 630)`);
 }
 
 async function main() {

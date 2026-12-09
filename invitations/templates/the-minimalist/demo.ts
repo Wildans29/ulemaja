@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -50,7 +51,7 @@ export const demo: InvitationData = {
     "accent": "#D8D5CF",
     "displayFont": "system-ui, sans-serif"
   },
-  "eventDate": "2027-02-20T09:00:00+07:00",
+  ...demoExperience("2028-02-19T09:00:00+07:00", [{name:"Stone", color:"#d8d5cf"}, {name:"Charcoal", color:"#333333"}], gallery[0]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -80,8 +81,8 @@ export const demo: InvitationData = {
   "venue": {
     "name": "Kebun Raya Bogor",
     "city": "Bogor",
-    "address": "Kebun Raya Bogor, Bogor",
-    "mapQuery": "Kebun Raya Bogor, Bogor"
+    "address": "Jl. Ir. H. Juanda No. 13, Paledang, Bogor Tengah, Kota Bogor, Jawa Barat",
+    "mapQuery": "Kebun Raya Bogor, Jl. Ir. H. Juanda No. 13, Paledang, Bogor Tengah, Kota Bogor, Jawa Barat"
   },
   "guest": {
     "name": "Tamu Undangan"
@@ -98,5 +99,5 @@ export const demo: InvitationData = {
   "guestbook": {
     "initialEntries": []
   },
-  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+  visible: allVisible, weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4},
 };

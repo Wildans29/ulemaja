@@ -72,7 +72,7 @@ export const demo: InvitationData = {
   quote: "Sebuah nama, sebuah doa.",
   closing: "Terima kasih atas doa untuk Maryam.",
   music: {
-    src: "/music/sacred-moment.mp3",
+    src: "",
     loop: true
   },
   guestbook: {

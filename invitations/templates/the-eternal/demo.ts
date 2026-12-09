@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { demoGift } from "../../shared/demoGift";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 
@@ -14,7 +15,7 @@ export const demo: InvitationData = {
     story: "Dengan penuh kebahagiaan, kami mengundang Anda untuk menjadi bagian dari hari istimewa dalam perjalanan cinta kami.",
   },
   theme: { name: "Luxury Botanical", paper: "#F8F5EC", ink: "#263B32", accent: "#B99A69", displayFont: "Georgia, serif" },
-  eventDate: "2026-12-12T08:00:00+07:00", timeZone: "Asia/Jakarta",
+  ...demoExperience("2028-12-09T08:00:00+07:00", [{name:"Sage",color:"#a8b49b"},{name:"Ivory",color:"#f8f5ec"}], image("couple", "Studi botani pasangan")), timeZone: "Asia/Jakarta",
   people: [
     { name: "Aditya Pratama", shortName: "Aditya", role: "THE GROOM", parents: { father: "Bapak Arif Pratama", mother: "Ibu Ratna" }, portrait: image("groom", "Aditya Pratama") },
     { name: "Sarah Amelia", shortName: "Sarah", role: "THE BRIDE", parents: { father: "Bapak Hadi", mother: "Ibu Dewi" }, portrait: image("bride", "Sarah Amelia") },
@@ -35,8 +36,8 @@ export const demo: InvitationData = {
   ].map(([title, alt], i) => ({ src: `/images/templates/the-eternal/gallery-0${i+1}.webp`, title, alt })),
   quote: "And so together, they built a life they loved.",
   closing: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.",
-  music: { src: "/music/the-eternal.mp3", loop: true },
-  rsvp: defaultRSVP,
+  music: { src: "", loop: true },
+  rsvp: {...defaultRSVP,maxGuests:4},
   guestbook: { initialEntries: [
     { id: 1, name: "Keluarga Besar", message: "Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", attendance: "Hadir" },
     { id: 2, name: "Sahabat Terbaik", message: "Selamat menempuh hidup baru. Bahagia selalu untuk kalian!", attendance: "Hadir" },

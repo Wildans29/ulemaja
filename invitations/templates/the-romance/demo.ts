@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -50,7 +51,7 @@ export const demo: InvitationData = {
     "accent": "#DCA5AD",
     "displayFont": "Georgia, serif"
   },
-  "eventDate": "2027-02-20T09:00:00+07:00",
+  ...demoExperience("2028-05-20T09:00:00+07:00", [{name:"Blush", color:"#dca5ad"}, {name:"Peach", color:"#eed3cd"}], gallery[0]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -79,9 +80,9 @@ export const demo: InvitationData = {
   ],
   "venue": {
     "name": "Taman Bunga Nusantara",
-    "city": "Bogor",
-    "address": "Taman Bunga Nusantara, Bogor",
-    "mapQuery": "Taman Bunga Nusantara, Bogor"
+    "city": "Cianjur",
+    "address": "Jl. Mariwati KM 7, Kawungluwuk, Sukaresmi, Kabupaten Cianjur, Jawa Barat",
+    "mapQuery": "Taman Bunga Nusantara, Jl. Mariwati KM 7, Kawungluwuk, Sukaresmi, Kabupaten Cianjur, Jawa Barat"
   },
   "guest": {
     "name": "Tamu Undangan"
@@ -98,5 +99,5 @@ export const demo: InvitationData = {
   "guestbook": {
     "initialEntries": []
   },
-  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+  visible: allVisible, weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4},
 };

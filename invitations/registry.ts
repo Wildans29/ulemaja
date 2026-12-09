@@ -21,7 +21,7 @@ export interface CatalogItem {
   price: "Premium" | "Gratis";
   priceValue: number | null;
   thumbnail: InvitationImage;
-  preview: { coverImage: string; contentImage: string; accentColor: string };
+  preview: { coverImage: string; contentImage: string; desktopImage: string; accentColor: string };
   background: string;
   previewRoute: string;
   demoRoute: string;
@@ -47,6 +47,7 @@ function define(id: number, data: InvitationData, priceValue: number | null, bac
     preview: {
       coverImage: `/images/templates/${slug}/preview-cover.webp`,
       contentImage: `/images/templates/${slug}/preview-content.webp`,
+      desktopImage: `/images/templates/${slug}/preview-desktop.jpg`,
       accentColor: data.theme.accent,
     },
     previewRoute: `/templates/${slug}`, demoRoute: `/demo/${slug}`,

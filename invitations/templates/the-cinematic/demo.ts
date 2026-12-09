@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -50,7 +51,7 @@ export const demo: InvitationData = {
     "accent": "#A69B8B",
     "displayFont": "Georgia, serif"
   },
-  "eventDate": "2027-02-20T09:00:00+07:00",
+  ...demoExperience("2028-07-15T09:00:00+07:00", [{name:"Taupe", color:"#a69b8b"}, {name:"Silver", color:"#c8c5be"}], gallery[0]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -79,9 +80,9 @@ export const demo: InvitationData = {
   ],
   "venue": {
     "name": "Pantai Parangtritis",
-    "city": "Yogyakarta",
-    "address": "Pantai Parangtritis, Yogyakarta",
-    "mapQuery": "Pantai Parangtritis, Yogyakarta"
+    "city": "Bantul",
+    "address": "Pantai Parangtritis, Desa Parangtritis, Kretek, Kabupaten Bantul, DI Yogyakarta",
+    "mapQuery": "Pantai Parangtritis, Pantai Parangtritis, Desa Parangtritis, Kretek, Kabupaten Bantul, DI Yogyakarta"
   },
   "guest": {
     "name": "Tamu Undangan"
@@ -98,5 +99,5 @@ export const demo: InvitationData = {
   "guestbook": {
     "initialEntries": []
   },
-  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+  visible: allVisible, weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4},
 };

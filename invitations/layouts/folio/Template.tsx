@@ -6,9 +6,11 @@ import { dateLabel, type InvitationData } from "../../types";
 import { InvitationCover } from "../../shared/InvitationCover";
 import { InvitationNavigation, useInvitationNavigation } from "../../shared/InvitationNavigation";
 import { Countdown } from "../../shared/Countdown";
-import { EventDetails, GoogleMaps } from "../../shared/EventDetails";
+import { EventDetails, VenueMap } from "../../shared/EventDetails";
 import { Gallery, GalleryImage } from "../../shared/Gallery";
 import { MusicPlayer } from "../../shared/MusicPlayer";
+import { GuestGuide, LoveStory } from "../../shared/GuestExperience";
+import { experienceLinks } from "../../shared/experience";
 import { WeddingGift } from "../../shared/WeddingGift";
 import { giftMethods } from "../../shared/gift";
 import { InvitationFooter, brandTagline } from "../../shared/InvitationFooter";
@@ -22,6 +24,7 @@ export default function Template({data, number}: {data: InvitationData; number: 
   const root = useRef<HTMLElement>(null);
   const {activeSection} = useInvitationNavigation(opened, root);
   const links = [
+    ...experienceLinks(data),
     {id:"mempelai", label:"Mempelai", show:v.couple}, {id:"acara", label:"Acara", show:v.events || v.maps},
     {id:"galeri", label:"Galeri", show:v.gallery && data.gallery.length}, {id:"rsvp", label:v.rsvp ? "RSVP" : "Ucapan", show:v.rsvp || v.guestbook},
     {id:"hadiah", label:"Hadiah", show:giftMethods(data)},
@@ -45,13 +48,15 @@ export default function Template({data, number}: {data: InvitationData; number: 
         {person.portrait && <Image src={person.portrait.src} alt={person.portrait.alt} width={480} height={600}/>}
         <div><small>{person.role}</small><h2>{person.name}</h2>{person.parents && <p>{person.parents.father} &amp; {person.parents.mother}</p>}</div>
       </article>)}</section>}
-      {v.countdown && <section className={s.count}><small>Menuju hari pernikahan</small><Countdown date={data.eventDate}>{({days,hours,minutes,seconds}) =>
+      <LoveStory data={data}/>
+      {v.countdown && <section className={s.count}><small>Menuju hari pernikahan</small><Countdown date={data.eventDate} end={data.eventEnd} timeZone={data.timeZone}>{({days,hours,minutes,seconds}) =>
         <div role="timer">{[["Hari",days],["Jam",hours],["Menit",minutes],["Detik",seconds]].map(([label,value]) => <p key={label}><b key={value}>{value}</b>{label}</p>)}</div>
       }</Countdown></section>}
       {(v.events || v.maps) && <section id="acara" className={s.events}><small>{date}</small><h2>Rangkaian acara</h2>
         {v.events && <EventDetails schedules={data.schedules}>{(event,i) => <article key={`${i}-${event.title}`}><small>Chapter {String(i+1).padStart(2,"0")}</small><h3>{event.title}</h3><p>{event.time}</p></article>}</EventDetails>}
-        <h3>{data.venue.name}</h3><p>{data.venue.address}</p>{v.maps && <GoogleMaps venue={data.venue}>Petunjuk arah ↗</GoogleMaps>}
+        <h3>{data.venue.name}</h3><p>{data.venue.address}</p>{v.maps && <VenueMap venue={data.venue}/>}
       </section>}
+      <GuestGuide data={data}/>
       {v.gallery && <Gallery images={data.gallery}>{({open}) => <section id="galeri" className={s.album}><small>Album · Studi ilustrasi</small><h2>{data.galleryTitle}</h2><div>
         {data.gallery.map((photo,i) => <button key={photo.src} type="button" onClick={event => open(i,event.currentTarget)} aria-label={`Perbesar ${photo.title}`}><GalleryImage width={480} height={600} sizes="(min-width:768px) 28vw, 45vw" src={photo.src} alt={photo.alt}/><span>{photo.title}</span></button>)}
       </div></section>}</Gallery>}

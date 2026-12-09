@@ -15,6 +15,8 @@ Untuk edisi berikutnya, pilih **ID dan nomor edisi yang belum terpakai**; 07–1
 
 ## Showcase smartphone
 
+Capture juga menghasilkan `preview-desktop.jpg` (1200 × 630) untuk opsi desktop dan Open Graph. Gunakan data demo tanpa `to` untuk seluruh screenshot. Setelah capture pertama untuk slug baru, rebuild sebelum deployment agar seluruh aset terdeteksi pada startup produksi.
+
 Setiap template baru mendukung semua 15 `sections` di `invitations/types.ts`, termasuk Wedding Gift. Tambahkan konfigurasi hadiah contoh pada `demo.ts`; jangan gunakan rekening atau alamat pribadi. Periksa dua metode, satu metode, serta section dan navigasi ketika konfigurasi kosong/nonaktif.
 
 Sebelum menerbitkan kartu baru atau sesudah mengubah desain, perbarui screenshot dari build produksi lokal:

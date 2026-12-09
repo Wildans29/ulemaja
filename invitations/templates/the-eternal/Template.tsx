@@ -8,9 +8,11 @@ import { MusicPlayer } from "../../shared/MusicPlayer";
 import { BotanicalOrnament, BotanicalHeading, BotanicalCountdown, BotanicalDivider } from "./Botanical";
 import { PhotoGrid } from "./PhotoGrid";
 import { ScrollReveal } from "../../shared/ScrollReveal";
-import { EventDetails, GoogleMaps } from "../../shared/EventDetails";
+import { EventDetails, VenueMap } from "../../shared/EventDetails";
 import { Guestbook, RSVPForm, useGuestbook } from "../../shared/Responses";
 import { InvitationFooter, brandTagline } from "../../shared/InvitationFooter";
+import { GuestGuide, LoveStory } from "../../shared/GuestExperience";
+import { experienceLinks } from "../../shared/experience";
 import Sprig from "./Sprig";
 import { WeddingGift } from "../../shared/WeddingGift";
 import { giftMethods } from "../../shared/gift";
@@ -25,6 +27,7 @@ export default function Template({ data }: { data: InvitationData }) {
   const { entries, add } = useGuestbook(data);
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const navigation = [
+    ...experienceLinks(data),
     { id: "couple", label: "Couple", show: v.couple },
     { id: "event", label: "Event", show: v.events || v.maps },
     { id: "gallery", label: "Gallery", show: v.gallery && data.gallery.length > 0 },
@@ -68,7 +71,7 @@ export default function Template({ data }: { data: InvitationData }) {
 
             <div className="mt-8">
               <p className="text-[9px] tracking-[3px] text-[#D8D0BF]">KEPADA YTH.</p>
-              <p className="mt-3 font-serif text-xl">{data.guest.name}</p>
+              <p className="mt-3 font-serif text-xl wrap-anywhere">{data.guest.name}</p>
             </div>
 
             <button
@@ -103,7 +106,7 @@ export default function Template({ data }: { data: InvitationData }) {
                 {initial(first?.shortName)} <span className="text-[#B99A69]">&</span> {initial(second?.shortName)}<span className="mt-1 block text-[7px] tracking-[3px] text-[#92846B]">THE WEDDING</span>
               </a>
 
-              <div className="hidden items-center gap-7 text-[9px] tracking-[2px] text-[#77776D] md:flex">
+              <div className="hidden items-center gap-7 text-[9px] tracking-[2px] text-[#77776D] xl:flex">
                 {navigation.map((item) => (
                   <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined} className="transition hover:text-[#B99A69]">
                     {item.label.toUpperCase()}
@@ -122,7 +125,7 @@ export default function Template({ data }: { data: InvitationData }) {
                    onClick={() => setMobileMenu(!mobileMenu)}
                   aria-label={mobileMenu ? "Tutup menu" : "Buka menu"}
                   aria-expanded={mobileMenu}
-                  className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-[#DCCFB7] md:hidden"
+                  className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-[#DCCFB7] xl:hidden"
                 >
                   <span className={`h-px w-5 bg-[#263B32] transition ${mobileMenu ? "translate-y-[4px] rotate-45" : ""}`} />
                   <span className={`h-px w-5 bg-[#263B32] transition ${mobileMenu ? "-translate-y-[3px] -rotate-45" : ""}`} />
@@ -131,7 +134,7 @@ export default function Template({ data }: { data: InvitationData }) {
             </div>
 
             {mobileMenu && (
-              <div className="absolute left-0 right-0 top-full border-b border-[#DCCFB7] max-h-[75svh] overflow-y-auto bg-[#F8F5EC] px-6 py-5 shadow-lg md:hidden">
+              <div className="absolute left-0 right-0 top-full border-b border-[#DCCFB7] max-h-[75svh] overflow-y-auto bg-[#F8F5EC] px-6 py-5 shadow-lg xl:hidden">
                 <div className="mx-auto flex max-w-6xl flex-col">
                   {navigation.map((item) => (
                     <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined} onClick={closeMenu} className="border-b border-[#E8E0D1] py-4 text-[10px] tracking-[3px] transition hover:text-[#B99A69]">
@@ -268,6 +271,7 @@ export default function Template({ data }: { data: InvitationData }) {
             </div>
           </section>
           )}
+          <LoveStory data={data}/>
           {v.countdown && <BotanicalCountdown data={data} />}
           {(v.events || v.maps) && (
           <section id="event" className="reveal-on-scroll luxury-champagne botanical-decoration scroll-mt-20 px-6 py-28 md:py-32">
@@ -302,23 +306,12 @@ export default function Template({ data }: { data: InvitationData }) {
                   <p className="mt-3 text-xs text-[#85847A]">{data.venue.address}</p>
                 </div>
 
-                {v.maps && <>
-                <div className="relative h-[300px] bg-[#E8DFD0] sm:h-[380px]">
-                  <GoogleMaps venue={data.venue} embed />
-                </div>
-
-                <div className="p-7 text-center">
-                  <GoogleMaps venue={data.venue} className="inline-flex items-center gap-3 bg-[#263B32] px-9 py-5 text-[9px] tracking-[3px] text-white transition hover:bg-[#1C3028]">
-                    <span><Sprig /></span>
-                    BUKA PETUNJUK ARAH
-                    <span>↗</span>
-                  </GoogleMaps>
-                </div>
-                </>}
+                {v.maps && <VenueMap venue={data.venue}/>}
               </div>
             </div>
           </section>
           )}
+          <GuestGuide data={data}/>
           {v.gallery && data.gallery.length > 0 && (
           <section id="gallery" className="reveal-on-scroll luxury-paper botanical-decoration scroll-mt-20 px-6 py-28 md:py-32">
             <div className="relative z-10 mx-auto max-w-5xl">
@@ -408,7 +401,7 @@ export default function Template({ data }: { data: InvitationData }) {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <h3 className="font-serif text-xl text-[#263B32]">{wish.name}</h3>
 
-                      <span className="border border-[#DCCFB7] px-3 py-2 text-[8px] tracking-[2px] text-[#8D7956]">{wish.attendance.toUpperCase()}</span>
+                      <span className="border border-[#DCCFB7] px-3 py-2 text-[8px] tracking-[2px] text-[#8D7956]">{wish.attendance.toUpperCase()}{wish.guestCount && ` · ${wish.guestCount} tamu`}</span>
                     </div>
 
                     <div className="my-5 h-px w-full bg-[#E6DDCE]" />

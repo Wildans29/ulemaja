@@ -116,7 +116,7 @@ function AnimatedNumber({ value }: { value: number }) {
   );
 }
 export function BotanicalCountdown({ data }: { data: InvitationData }) {
-  return <Countdown date={data.eventDate}>{countdown => (
+  return <Countdown date={data.eventDate} end={data.eventEnd} timeZone={data.timeZone}>{countdown => (
     <section className="reveal-on-scroll luxury-dark botanical-decoration px-5 py-28 text-center text-[#F8F5EC]">
       <BotanicalOrnament variant="light" className="botanical-ornament--top-right" />
       <BotanicalOrnament variant="gold" className="botanical-ornament--bottom-left" />

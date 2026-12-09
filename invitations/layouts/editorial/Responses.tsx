@@ -14,7 +14,7 @@ export function Responses({ data }: { data: InvitationData }) {
       <p className={styles.note}>RSVP demo tersimpan selama halaman ini terbuka.</p>
       <div aria-label="Ucapan tamu" className={styles.entries}>
         {data.visible.guestbook && <Guestbook entries={entries}>{entry => <article key={entry.id}>
-          <small>{entry.attendance}</small><h3>{entry.name}</h3><p>{entry.message}</p>
+          <small>{entry.attendance}{entry.guestCount && ` · ${entry.guestCount} tamu`}</small><h3>{entry.name}</h3><p>{entry.message}</p>
         </article>}</Guestbook>}
       </div>
     </div>
