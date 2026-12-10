@@ -1,0 +1,512 @@
+/* =========================================
+   THE MINIMALIST — GUESTBOOK & RSVP
+   ULEMAJA EDITORIAL SERIES
+========================================= */
+
+.section {
+  --rsvp-ink: #171717;
+  --rsvp-paper: #f8f7f4;
+  --rsvp-muted: #777773;
+  --rsvp-line: #17171730;
+
+  padding: clamp(4rem, 8vw, 8rem) var(--gutter);
+  padding-bottom: clamp(7rem, 10vw, 10rem);
+
+  background: #e9e7e1;
+  color: var(--rsvp-ink);
+}
+
+/* EDITORIAL HEADER */
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  font: 500 0.7rem/1.6 monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header {
+  padding-bottom: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--rsvp-ink);
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.95fr);
+
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.layout.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.guestbook,
+.formCard {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--rsvp-muted);
+  font: 500 0.65rem/1.6 monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* GUESTBOOK HEADING */
+
+.section .guestbook h2 {
+  margin: 1.25rem 0 1.5rem;
+
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.guestbook h2 em {
+  display: block;
+  font-weight: 400;
+}
+
+.description {
+  max-width: 40ch;
+  color: #646460;
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+/* GUESTBOOK ENTRIES */
+
+.entriesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 3rem;
+  padding: 1rem 0;
+
+  border-block: 1px solid var(--rsvp-line);
+
+  font: 500 0.7rem/1.5 monospace;
+  letter-spacing: 0.12em;
+}
+
+.entries {
+  display: grid;
+  gap: 1rem;
+
+  max-height: 30rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  margin-top: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa8a2 transparent;
+}
+
+/* EMPTY STATE */
+
+.empty {
+  position: relative;
+
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--rsvp-line);
+
+  background: #f8f7f480;
+}
+
+.quoteMark {
+  display: block;
+  height: 3.5rem;
+
+  color: #aaa8a2;
+  font:
+    6rem/1 Georgia,
+    serif;
+}
+
+.empty p {
+  max-width: 26ch;
+  margin-bottom: 1.5rem;
+
+  font:
+    italic 1.3rem/1.6 Georgia,
+    serif;
+  color: #646460;
+}
+
+.empty small {
+  font-size: 0.6rem;
+  color: var(--rsvp-muted);
+}
+
+/* GUEST MESSAGE CARD */
+
+.entry {
+  padding: 1.5rem;
+  border: 1px solid var(--rsvp-line);
+  background: var(--rsvp-paper);
+
+  animation: entryReveal 0.4s ease both;
+}
+
+.entryTop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid var(--rsvp-line);
+  border-radius: 50%;
+
+  font:
+    1.3rem Georgia,
+    serif;
+}
+
+.section .entry h3 {
+  font:
+    400 1.25rem/1.3 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+
+.entry small {
+  color: var(--rsvp-muted);
+  font-size: 0.6rem;
+}
+
+.entry > p {
+  margin-top: 1rem;
+  padding-top: 1rem;
+
+  border-top: 1px solid var(--rsvp-line);
+
+  color: #53534f;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@keyframes entryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RSVP FORM CARD
+========================================= */
+
+.formCard {
+  padding: clamp(1.5rem, 4vw, 3rem);
+
+  background: #ffffff;
+  border: 1px solid var(--rsvp-line);
+
+  box-shadow: 0 20px 60px #17171708;
+}
+
+.formHeader {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--rsvp-line);
+}
+
+.section .formHeader h3 {
+  margin: 0.75rem 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.formHeader > p:last-child {
+  color: #646460;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* FORM FIELDS */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-width: 0;
+}
+
+.form label {
+  display: grid;
+  gap: 0.5rem;
+
+  color: var(--rsvp-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.section .form :is(input, select, textarea) {
+  display: block;
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+
+  padding: 0.85rem 1rem;
+  margin: 0;
+
+  background: var(--rsvp-paper);
+  color: var(--rsvp-ink);
+
+  border: 1px solid #c8c6c0;
+  border-radius: 0;
+
+  font:
+    400 1rem/1.5 Arial,
+    sans-serif;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.section .form :is(input, select, textarea):focus {
+  outline: 1px solid var(--rsvp-ink);
+  outline-offset: 0;
+
+  border-color: var(--rsvp-ink);
+  background: #ffffff;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: #92928c;
+}
+
+.form select {
+  cursor: pointer;
+}
+
+.form textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+
+.section .submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  width: 100%;
+  min-height: 54px;
+  padding: 1rem 1.25rem;
+
+  border: 1px solid var(--rsvp-ink);
+  background: var(--rsvp-ink);
+  color: var(--rsvp-paper);
+
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.submit span {
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+}
+
+.section .submit:hover {
+  background: #ffffff;
+  color: var(--rsvp-ink);
+}
+
+.submit:hover span {
+  transform: translate(3px, -3px);
+}
+
+.submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSE NOTIFICATION */
+
+.notice:empty {
+  display: none;
+}
+
+.notice:not(:empty) {
+  padding: 1rem;
+  border: 1px solid var(--rsvp-line);
+
+  background: #eeece6;
+  color: var(--rsvp-ink);
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.demoNote {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+
+  border-top: 1px solid var(--rsvp-line);
+
+  color: var(--rsvp-muted);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+/* EDITORIAL FOOTER */
+
+.footer {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rsvp-ink);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+  .section {
+    padding: 3.5rem 6vw 7rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .section .guestbook h2 {
+    font-size: clamp(3.5rem, 13vw, 5rem);
+  }
+
+  .header,
+  .footer {
+    font-size: 0.6rem;
+  }
+
+  .formCard {
+    padding: 1.5rem;
+  }
+
+  .entries {
+    max-height: 24rem;
+  }
+
+  .entriesHeader {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .formCard {
+    padding: 1.25rem;
+  }
+
+  .empty {
+    padding: 1.25rem;
+  }
+
+  .empty p {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    animation: none;
+  }
+
+  .form :is(input, select, textarea),
+  .submit,
+  .submit span {
+    transition: none;
+  }
+
+  .submit:hover span {
+    transform: none;
+  }
+}
+
+/* SOFT LUXURY — stacked RSVP and guest notes */
+.layout, .layout.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+  margin-inline: auto;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+}
+.intro { text-align: center; }
+.intro .description { margin-inline: auto; }
+.formCard {
+  border-radius: 24px;
+  border-color: #17171712;
+  box-shadow: 0 12px 40px #1717170c;
+}
+.section .form :is(input, select, textarea) {
+  border-radius: 12px;
+  border-color: #d8d5cf;
+  background: #f8f7f4;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.section .form :is(input, select, textarea):focus {
+  outline: none;
+  border-color: #777773;
+  box-shadow: 0 0 0 3px #17171712;
+  background: #fff;
+}
+.section .submit { border-radius: 999px; }
+.entry, .empty { border-radius: 16px; border-color: #17171718; }
+.entry { box-shadow: 0 4px 16px #17171705; }
+.entriesHeader { margin-top: 0; }
+.notice:not(:empty) { border-radius: 12px; }
+@media (max-width: 420px) {
+  .formCard { padding: 1.125rem; border-radius: 20px; }
+  .entry { padding: 1rem; }
+  .section .submit { gap: .5rem; padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section .form :is(input, select, textarea) { transition: none; }
+}

@@ -36,6 +36,8 @@ export interface BankGiftAccount {
 }
 
 export interface PhysicalGiftAddress {
+  id?: string;
+  label?: string;
   recipientName: string;
   address: string;
   district?: string;
@@ -52,7 +54,7 @@ export interface WeddingGiftConfig {
   title?: string;
   description?: string;
   bankTransfer: { enabled: boolean; accounts: BankGiftAccount[] };
-  physicalGift: { enabled: boolean; shippingAddress?: PhysicalGiftAddress };
+  physicalGift: { enabled: boolean; shippingAddress?: PhysicalGiftAddress; shippingAddresses?: PhysicalGiftAddress[] };
 }
 
 export const sections = [

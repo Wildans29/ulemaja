@@ -6,9 +6,14 @@ export function giftMethods(data: InvitationData) {
   const accounts = gift.bankTransfer.enabled ? gift.bankTransfer.accounts.filter(
     account => account.bankName.trim() && account.accountHolder.trim() && account.accountNumber.trim()
   ) : [];
-  const shipping = gift.physicalGift.shippingAddress;
-  const address = gift.physicalGift.enabled && shipping?.address.trim() && shipping.recipientName.trim() ? shipping : undefined;
-  return accounts.length || address ? { accounts, address } : null;
+  const shipping = gift.physicalGift.shippingAddresses ??
+    (gift.physicalGift.shippingAddress ? [gift.physicalGift.shippingAddress] : []);
+  const addresses = gift.physicalGift.enabled ? shipping.filter(
+    item => item.address.trim() && item.recipientName.trim()
+  ) : [];
+  // Preserve the legacy single-address API for existing templates.
+  const address = addresses[0];
+  return accounts.length || addresses.length ? { accounts, address, addresses } : null;
 }
 
 export function mailingLabel(address: PhysicalGiftAddress) {

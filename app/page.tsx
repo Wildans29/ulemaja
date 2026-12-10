@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { catalogItems } from "../invitations/registry";
-// import { DualPhoneMockup } from "../components/templates/DualPhoneMockup";
 import { HeroCarousel } from "../components/templates/HeroCarousel";
-import { TemplateShowcase } from "../components/templates/TemplateShowcase";
+import { FeaturedCollection } from "../components/templates/FeaturedCollection";
 import { HomeNav } from "../components/HomeNav";
 import s from "./home.module.css";
 
@@ -138,13 +137,16 @@ export default function Home() {
       </aside>
       <section id="templates" className={s.light}>
         <small>01 / KOLEKSI EKSKLUSIF</small>
+
         <h2>
           Beragam desain.
           <br />
-          <em>Satu cerita cinta.</em>
+          <em>Setiap momen berarti.</em>
         </h2>
-        <p className={s.lead}>Temukan koleksi undangan digital eksklusif yang mencerminkan karakter, keindahan, dan kisah cinta Anda.</p>
-        <TemplateShowcase designs={collection} />
+
+        <p className={s.lead}>Temukan koleksi undangan digital eksklusif yang dirancang untuk setiap perayaan dan momen istimewa Anda.</p>
+
+        <FeaturedCollection designs={collection} />
       </section>
       <section className={s.features} id="features">
         <small>02 / FITUR UNGGULAN</small>

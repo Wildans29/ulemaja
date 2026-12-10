@@ -42,22 +42,52 @@ const loadEditorial = () => import("./layouts/editorial/Template");
 function define(id: number, data: InvitationData, priceValue: number | null, background: string, label: string, description: string, loadComponent: TemplateDefinition["loadComponent"], edition = id): TemplateDefinition {
   const slug = data.templateId;
   return {
-    id, edition, slug, name: data.metadata.name, category: data.metadata.category, style: data.theme.name,
-    thumbnail: data.cover, priceValue, price: priceValue !== 0 ? "Premium" : "Gratis", background, label, description,
+    id,
+    edition,
+    slug,
+    name: data.metadata.name,
+    category: data.metadata.category,
+    style: data.theme.name,
+    thumbnail: data.cover,
+    priceValue,
+    price: priceValue !== 0 ? "Premium" : "Gratis",
+    background,
+    label,
+    description,
     preview: {
       coverImage: `/images/templates/${slug}/preview-cover.webp`,
       contentImage: `/images/templates/${slug}/preview-content.webp`,
       desktopImage: `/images/templates/${slug}/preview-desktop.jpg`,
       accentColor: data.theme.accent,
     },
-    previewRoute: `/templates/${slug}`, demoRoute: `/demo/${slug}`,
-    theme: data.theme, defaultData: data, supportedFeatures: sections, loadComponent,
+    previewRoute: `/templates/${slug}`,
+    demoRoute: `/demo/${slug}`,
+    theme: data.theme,
+    defaultData: data,
+    supportedFeatures: sections,
+    loadComponent,
   };
 }
 
 export const templates = [
-  define(1, eternal, 99000, "#E8DFD0", "COLLECTION Nº 01", "Seperti membuka undangan di atas kertas ivory: ranting olive, daun eucalyptus, dan bingkai champagne gold mengiringi cerita pasangan dari sampul hingga ucapan terakhir.", () => import("./templates/the-eternal/Template")),
-  define(2, minimalist, 99000, "#D8D5CF", "EDITION 02", "Album monokrom: garis arsitektur, potret hitam putih, dan tipografi editorial yang lapang.", loadFolio),
+  define(
+    1,
+    eternal,
+    99000,
+    "#E8DFD0",
+    "COLLECTION Nº 01",
+    "Seperti membuka undangan di atas kertas ivory: ranting olive, daun eucalyptus, dan bingkai champagne gold mengiringi cerita pasangan dari sampul hingga ucapan terakhir.",
+    () => import("./templates/the-eternal/Template"),
+  ),
+  define(
+    2,
+    minimalist,
+    99000,
+    "#D8D5CF",
+    "EDITION 02",
+    "Undangan pernikahan bergaya luxury editorial dengan fotografi monokrom, tipografi elegan, dan komposisi artistik yang terinspirasi majalah premium.",
+    () => import("./templates/the-minimalist/Template"),
+  ),
   define(7, javanese, 129000, "#38271E", "HERITAGE · 03", "Undangan pernikahan bernuansa pendopo Jawa, dengan pintu kayu, garis gunungan, dan sulur emas di atas kertas gading.", () => import("./templates/the-javanese/Template"), 3),
   define(8, royale, null, "#682A3C", "EDITION 04", "Undangan istana dengan monogram, bingkai lengkung, dan garis emas pada burgundy.", loadFolio, 4),
   define(9, romance, null, "#EED3CD", "EDITION 05", "Surat dari taman bunga: kelopak cat air, blush lembut, dan album berbingkai melengkung.", loadFolio, 5),
@@ -68,13 +98,28 @@ export const templates = [
   define(6, prince, 0, "#D9E1E9", "FREE", "Atlas antariksa untuk syukuran khitanan: planet bercincin, lintasan komet, dan rasi bintang di langit biru malam.", loadEditorial, 10),
 ];
 
-const bySlug = new Map(templates.map(template => [template.slug, template]));
+const bySlug = new Map(templates.map((template) => [template.slug, template]));
 export function getTemplate(slug: string) {
   return bySlug.get(slug === "garden-of-love" ? "the-minimalist" : slug);
 }
 
 // Only the serializable card fields cross the catalog's client boundary.
 export function catalogItems(): CatalogItem[] {
-  return templates.map(({ id, edition, slug, name, category, style, price, priceValue, thumbnail, preview, background, previewRoute, demoRoute, label, description }) =>
-    ({ id, edition, slug, name, category, style, price, priceValue, thumbnail, preview, background, previewRoute, demoRoute, label, description }));
+  return templates.map(({ id, edition, slug, name, category, style, price, priceValue, thumbnail, preview, background, previewRoute, demoRoute, label, description }) => ({
+    id,
+    edition,
+    slug,
+    name,
+    category,
+    style,
+    price,
+    priceValue,
+    thumbnail,
+    preview,
+    background,
+    previewRoute,
+    demoRoute,
+    label,
+    description,
+  }));
 }
