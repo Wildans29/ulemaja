@@ -10,6 +10,7 @@ import { Gallery, GalleryImage } from "../../shared/Gallery";
 import { Guestbook, RSVPForm, useGuestbook } from "../../shared/Responses";
 import { GuestGuide, LoveStory } from "../../shared/GuestExperience";
 import { experienceLinks } from "../../shared/experience";
+import { ScrollReveal } from "../../shared/ScrollReveal";
 import { WeddingGift } from "../../shared/WeddingGift";
 import { giftMethods } from "../../shared/gift";
 import { MusicPlayer } from "../../shared/MusicPlayer";
@@ -32,10 +33,10 @@ export default function Template({ data, number }: { data: InvitationData; numbe
   const { entries, add } = useGuestbook(data);
   const [notice, setNotice] = useState("");
   const date = dateLabel(data);
+  const [story,guide] = experienceLinks(data);
   const links = [
-    ...experienceLinks(data),
     { id: "pendopo", label: "Home", show: v.hero }, { id: "mempelai", label: "Mempelai", show: v.couple },
-    { id: "acara", label: "Acara", show: v.events || v.maps }, { id: "galeri", label: "Galeri", show: v.gallery && data.gallery.length },
+    story, { id: "acara", label: "Acara", show: v.events || v.maps }, guide, { id: "galeri", label: "Galeri", show: v.gallery && data.gallery.length },
     { id: "rsvp", label: "RSVP", show: v.rsvp }, { id: "hadiah", label: "Hadiah", show: giftMethods(data) },
     { id: "ucapan", label: "Ucapan", show: v.guestbook },
   ].filter(item => item.show);
@@ -51,6 +52,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
         <button data-open-invitation type="button">Buka Undangan <span aria-hidden="true"> →</span></button>
       </div>
     </InvitationCover> : <>
+      <ScrollReveal root={root}/>
       {v.navigation && links.length > 0 && <InvitationNavigation className={styles.nav}>{links.map(link =>
         <a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? "location" : undefined}>{link.label}</a>
       )}</InvitationNavigation>}
@@ -86,12 +88,13 @@ export default function Template({ data, number }: { data: InvitationData; numbe
             <GalleryImage width={480} height={600} src={image.src} alt={image.alt}/><span>{image.title}</span></button>)}
         </div></section>}</Gallery>}
       {v.rsvp && <section id="rsvp" className={styles.paper}><p className={styles.kicker}>Konfirmasi kehadiran</p><h2>Apakah Anda hadir?</h2>
-        <RSVPForm config={data.rsvp} className={styles.form} onEntry={add} onEdit={() => setNotice("")} onSuccess={() => setNotice("Terima kasih. Konfirmasi dan ucapan Anda telah diterima.")}>
+        <RSVPForm config={data.rsvp} className={styles.form} onEntry={add} onEdit={() => setNotice("")} onSuccess={() => setNotice("Terima kasih. Konfirmasi dan ucapan Anda telah diterima.")}>{count => <>
           <label>Nama tamu<input autoComplete="name" name="name" required maxLength={data.rsvp.maxName}/></label>
           <label>Kehadiran<select name="attendance">{data.rsvp.attendanceOptions.map(option => <option key={option}>{option}</option>)}</select></label>
+                {count}
           <label>Ucapan dan doa<textarea rows={3} name="message" required maxLength={data.rsvp.maxMessage}/></label>
           <button>Kirim konfirmasi</button><p role="status">{notice}</p><small>Demo · Ucapan tersimpan sampai halaman dimuat ulang.</small>
-        </RSVPForm></section>}
+        </>}</RSVPForm></section>}
       <WeddingGift data={data}/>
       {v.guestbook && <section id="ucapan" className={styles.paper}><p className={styles.kicker}>Buku tamu</p><h2>Ucapan dan doa</h2>
         <Guestbook entries={entries}>{wish => <article key={wish.id} className={styles.wish}><small>{wish.attendance}{wish.guestCount && ` · ${wish.guestCount} tamu`}</small><h3>{wish.name}</h3><p>{wish.message}</p></article>}</Guestbook>

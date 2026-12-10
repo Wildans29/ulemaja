@@ -718,7 +718,15 @@ button {
    ACCESSIBILITY
 ========================================= */
 [data-invitation-nav] { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right); }
-[data-invitation-nav] a { min-height:44px; }
+[data-invitation-nav] a { min-height:44px; align-content:center; }
+[data-invitation-nav] { padding-top:env(safe-area-inset-top); }
+main:has([data-invitation-nav]) :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+main:has([data-invitation-nav]) section[id] { overflow-wrap:anywhere; }
+@media(prefers-reduced-motion:no-preference) {
+  .is-visible > :is(header,h2,ol,figure), .is-visible > div > article { animation:invitation-reveal .5s ease-out backwards; }
+  .is-visible > div > article:nth-child(2n) { animation-delay:.08s; }
+  @keyframes invitation-reveal { from { opacity:.5; transform:translateY(.6rem) scale(.995); } }
+}
 [data-invitation-nav] a[aria-current="location"] { text-decoration:underline; text-underline-offset:.3em; }
 main:has([data-open-invitation]) + aside[aria-label="Navigasi demo"] { display:none; }
 @media (prefers-reduced-motion: reduce) {

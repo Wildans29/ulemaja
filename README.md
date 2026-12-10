@@ -12,6 +12,8 @@ Gunakan Node.js 22+ dan npm. Jalankan `npm ci`, lalu `npm run dev`. Untuk produk
 
 ## Verifikasi dan aset
 
+Jalankan `npm run test:unit` untuk utilitas dan `npm run test:e2e` sesudah build untuk alur Playwright produksi. Gunakan Chromium Playwright atau `SHOWCASE_BROWSER`. [Laporan QA](docs/FRONTEND_QA_REPORT.md), [checklist rilis](docs/FRONTEND_RELEASE_CHECKLIST.md), dan [inventaris aset](docs/ASSET_INVENTORY.md) memisahkan hasil uji dari persetujuan yang masih diperlukan.
+
 Jalankan `npm run lint`, `npx tsc --noEmit`, `npm run build`. Setelah mengubah tampilan, jalankan `npm run showcase:capture` atau `npm run showcase:capture -- the-eternal` dengan Chromium/Chrome/Edge lokal, lalu build ulang. Capture memproduksi dua WebP ponsel serta satu JPEG desktop per slug.
 
 Semua 36 gambar galeri pernikahan saat ini **ilustrasi**, bukan fotografi final. Tidak ada rekaman musik atau URL siaran aktif yang dibundel. Demo tidak menyimpan data online atau memproses pembayaran.

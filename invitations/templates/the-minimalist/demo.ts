@@ -51,7 +51,12 @@ export const demo: InvitationData = {
     "accent": "#D8D5CF",
     "displayFont": "system-ui, sans-serif"
   },
-  ...demoExperience("2028-02-19T09:00:00+07:00", [{name:"Stone", color:"#d8d5cf"}, {name:"Charcoal", color:"#333333"}], gallery[0]),
+  ...demoExperience("2028-02-19T09:00:00+07:00", [{name:"Stone", color:"#d8d5cf"}, {name:"Charcoal", color:"#333333"}], gallery[0], [
+    ["Di peron kota", "Kereta yang terlambat memberi kami waktu untuk berbicara."],
+    ["Rute berdua", "Peta museum dan tiket bioskop memenuhi saku mantel kami."],
+    ["Satu alamat", "Di apartemen kosong, kami membayangkan meja makan pertama kami."],
+    ["Edisi pertama", "Di antara garis kota, hari ini kami menulis halaman baru."],
+  ]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -92,10 +97,7 @@ export const demo: InvitationData = {
   gallery,
   "quote": "Bersamamu, yang sederhana terasa cukup.",
   "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
-  "music": {
-    "src": "",
-    "loop": true
-  },
+  music: { src: "", enabled: false, loop: true, title: "Instrumental kontemporer lembut", volumeControl: true },
   "guestbook": {
     "initialEntries": []
   },

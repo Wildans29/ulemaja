@@ -75,6 +75,14 @@
 .the-cinematic { --night:#292c31; --mist:#f0ede7; --gift-surface:linear-gradient(125deg,#292c31,#151518); }
 .the-cinematic .cover { border-block:clamp(1rem,6svh,6rem) solid #101114; }
 .the-cinematic .coverCard { margin:auto auto 0; text-align:center; }
+.the-cinematic .cover { border-block:clamp(.8rem,4vh,2.5rem) solid #111216; }
+.the-cinematic .coverCard::before { content:"PROLOG"; display:block; font:.72rem/2 ui-monospace,monospace; letter-spacing:.35em; }
+.the-minimalist .hero figure { padding:0 0 .65rem .65rem; border:solid currentColor; border-width:0 0 1px 1px; }
+.the-minimalist .coverCard h1 { max-width:13ch; letter-spacing:-.06em; }
+.the-royale .coverCard .monogram { display:table; margin:0 auto 1rem; padding:.45em 1em; border-block:1px solid var(--accent); }
+.the-royale section[id="hadiah"] { border-block:.4rem double var(--accent); }
+.the-romance .quote { border-radius:0 0 50% 5% / 0 0 2.5rem 1rem; background:#fff4ea; }
+.the-romance .album button:nth-child(3n+1) { transform:rotate(-2deg); padding:.55rem; background:#fffaf5; box-shadow:0 4px 12px #71495520; }
 .the-cinematic .hero { position:relative; min-height:90svh; isolation:isolate; align-content:end; display:grid; grid-template-columns:1fr; }
 .the-cinematic .hero figure { position:absolute; z-index:-1; inset:0; }
 .the-cinematic .hero img { width:100%; height:100%; max-height:none; object-position:center 35%; }

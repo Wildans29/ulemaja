@@ -10,8 +10,8 @@ export function LoveStory({data}: {data: InvitationData}) {
   const story = data.loveStory;
   if (!story?.enabled || !story.milestones.length) return null;
   return <section id="kisah" data-edition={data.templateId} className={s.story}>
-    <small>LOVE STORY</small><h2>{story.title}</h2><ol>{story.milestones.map((item,i)=>
-      <li key={`${item.date}-${i}`}><small>{String(i+1).padStart(2,"0")} / <time dateTime={item.date}>{item.date}</time></small>
+    <small>LOVE STORY</small><h2>{story.title}</h2><ol>{[...story.milestones].sort((a,b)=>a.date.localeCompare(b.date)).map((item,i)=>
+      <li key={`${item.date}-${i}`}><small>{String(i+1).padStart(2,"0")} / <time dateTime={item.date}>{Number.isFinite(Date.parse(item.date)) ? new Date(item.date).toLocaleDateString("id-ID",{dateStyle:"long",timeZone:"UTC"}) : item.date}</time></small>
         <h3>{item.title}</h3><p>{item.description}</p>
         {item.image && <Image src={item.image.src} alt={item.image.alt} width={480} height={300} sizes="(max-width:680px) 85vw, 400px"/>}
       </li>)}</ol></section>;
@@ -59,16 +59,21 @@ const subscribeLocation = (notify:()=>void) => {
 export function ShareInvitation({data}: {data: InvitationData}) {
   const href = useSyncExternalStore(subscribeLocation,()=>window.location.href,()=>"");
   const [notice,setNotice] = useState("");
+  const [selectedName,setSelectedName] = useState("");
   if (!data.sharing?.enabled || !href) return null;
   const current = new URL(href);
   const link = new URL(`/demo/${data.templateId}`,current.origin);
   const names = current.searchParams.getAll("to");
   const name = names.length === 1 ? guestName(names[0]) : "";
-  if (name && data.sharing.includeGuest && data.personalization?.enabled) link.searchParams.set("to",name);
+  const canPersonalize = name && data.sharing.includeGuest && data.personalization?.enabled;
+  if (canPersonalize && selectedName === name) link.searchParams.set("to",name);
   const url = link.href;
   const native = typeof navigator.share === "function";
   return <article><small>BAGIKAN</small><h3>Bagikan undangan</h3><p>{link.searchParams.has("to") ? "Tautan ini menyertakan nama penerima." : "Kirim tautan undangan kepada keluarga atau sahabat."}</p>
-    <div className={s.actions}><CopyButton text={url} label="Salin tautan" success="Tautan undangan berhasil disalin."/>
+    {canPersonalize && <label className="grid gap-1">Jenis tautan<select className="min-h-11 border p-2" value={link.searchParams.has("to") ? "personal" : "general"} onChange={event=>{setSelectedName(event.target.value==="personal" ? name : "");setNotice("");}}>
+      <option value="general">Undangan umum</option><option value="personal">Undangan untuk {name}</option>
+    </select></label>}
+    <div className={s.actions}><CopyButton key={url} text={url} label="Salin tautan" success="Tautan undangan berhasil disalin."/>
       <a href={`https://wa.me/?text=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer">WhatsApp ↗</a>
       {native && <button type="button" onClick={async()=>{
         try { await navigator.share({title:data.metadata.subject,url}); setNotice("Undangan dibagikan."); }

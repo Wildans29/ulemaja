@@ -21,6 +21,9 @@
 .actions :is(a,button) { min-height:44px; display:inline-flex; align-items:center; padding:.6rem .9rem; border:1px solid currentColor; }
 .palette li { display:grid; justify-items:center; gap:.3rem; font-size:.8rem; }
 .palette i { display:block; width:2rem; height:2rem; border-radius:50%; border:1px solid #8888; }
+.guide select { width:100%; max-width:100%; background:var(--paper,#fffaf3); color:var(--ink,#263b32); }
+.story[data-edition="the-eternal"] li { position:relative; background:linear-gradient(115deg,#f9f7ed,#e6ebdf); border-bottom:1px solid #c6b895; }
+.story[data-edition="the-eternal"] li::before { content:""; position:absolute; left:-1.55rem; top:2rem; width:.65rem; height:.95rem; border-radius:80% 0; background:#55725c; }
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) {
     .story li,.grid article { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; }

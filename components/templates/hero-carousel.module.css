@@ -1,0 +1,325 @@
+.carousel {
+  width: min(100%, 31rem);
+  min-width: 0;
+  justify-self: center;
+
+  --gold: #d6be92;
+  --ivory: #f8f5ec;
+  --muted: #a8b49b;
+}
+
+/* ========================================
+   SLIDE VIEWPORT
+======================================== */
+
+.viewport {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.05;
+  overflow: hidden;
+  border-radius: 18px;
+  touch-action: pan-y;
+  background: #183128;
+  border: 1px solid #a8b49b55;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(12px) scale(0.985);
+
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    visibility 0.55s;
+}
+
+.slide.active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+}
+
+.slide > div {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ========================================
+   CAPTION
+======================================== */
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  min-height: 2rem;
+
+  font:
+    500 0.72rem/1.5 var(--font-geist-mono),
+    monospace;
+
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.caption span:last-child {
+  text-align: right;
+}
+
+/* ========================================
+   PROGRESS BAR
+======================================== */
+
+.progressTrack {
+  height: 2px;
+  width: 100%;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #a8b49b30;
+}
+
+.progress {
+  height: 100%;
+  width: 100%;
+  background: var(--gold);
+  transform-origin: left center;
+  animation: progressFill 3s linear forwards;
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ========================================
+   CAROUSEL CONTROLS
+======================================== */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+  border: 1px solid #a8b49b55;
+  border-radius: 50%;
+
+  color: var(--ivory);
+  background: #ffffff08;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.arrow svg,
+.playButton svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #10241c;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ========================================
+   PAGINATION DOTS
+======================================== */
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 20px;
+  background: #a8b49b65;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.dotActive::before {
+  width: 16px;
+  background: var(--gold);
+}
+
+.dot:hover::before {
+  background: var(--ivory);
+}
+
+/* ========================================
+   BOTTOM ACTIONS
+======================================== */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #a8b49b25;
+}
+
+.playButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.playButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.counter {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-family: monospace;
+  letter-spacing: 0.1em;
+}
+
+.previewLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.previewLink:hover,
+.playButton:hover {
+  color: var(--ivory);
+}
+
+.carousel :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+  .carousel {
+    max-width: 26rem;
+  }
+
+  .caption {
+    font-size: 0.65rem;
+  }
+
+  .controls {
+    gap: 0.4rem;
+  }
+
+  .dot {
+    width: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  .caption {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .dots {
+    gap: 0;
+  }
+
+  .dot {
+    width: 15px;
+  }
+
+  .dotActive::before {
+    width: 13px;
+  }
+
+  .previewLink,
+  .playButton {
+    font-size: 0.7rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .arrow,
+  .dot::before {
+    transition: none;
+    transform: none;
+  }
+
+  .progress {
+    animation: none;
+  }
+}

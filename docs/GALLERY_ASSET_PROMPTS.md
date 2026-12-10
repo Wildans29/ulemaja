@@ -1,5 +1,7 @@
 # Produksi foto galeri ULEMAJA
 
+Gunakan [inventaris per slot](ASSET_INVENTORY.md) untuk target ekspor, usulan alt, bukti izin dan status. Setelah seri disetujui, ganti berkas pada path yang sama dan perbarui deskripsi di dataset edisi; komponen galeri tidak memerlukan perubahan.
+
 Saat ini 36 slot memakai **ilustrasi lokal**, bukan foto. Untuk setiap gambar, gabungkan blok identitas edisi + instruksi adegan + batasan umum di bawah; gunakan gambar pertama yang disetujui sebagai referensi identitas pada adegan berikutnya. Seluruh subjek dewasa fiktif. Jangan menggunakan wajah orang sungguhan tanpa izin.
 
 **Batasan umum setiap prompt:** editorial wedding photograph; satu frame tanpa teks, logo, watermark, kolase, duplikasi wajah, perubahan pasangan, anatomi keliru, retouch plastik, atau crop wajah. Master portrait **4:5** dengan ruang aman tengah; ekspor sRGB WebP. Target relatif terhadap `public/images/templates/<slug>/`. Detail benda tidak harus menampilkan wajah, tetapi harus sesuai pakaian dan lokasi seri. Ganti alt, judul, label studi ilustrasi, dan capture showcase setelah penggantian.

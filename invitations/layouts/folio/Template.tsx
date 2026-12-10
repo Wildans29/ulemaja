@@ -11,6 +11,7 @@ import { Gallery, GalleryImage } from "../../shared/Gallery";
 import { MusicPlayer } from "../../shared/MusicPlayer";
 import { GuestGuide, LoveStory } from "../../shared/GuestExperience";
 import { experienceLinks } from "../../shared/experience";
+import { ScrollReveal } from "../../shared/ScrollReveal";
 import { WeddingGift } from "../../shared/WeddingGift";
 import { giftMethods } from "../../shared/gift";
 import { InvitationFooter, brandTagline } from "../../shared/InvitationFooter";
@@ -23,9 +24,9 @@ export default function Template({data, number}: {data: InvitationData; number: 
   const opened = didOpen || !v.cover;
   const root = useRef<HTMLElement>(null);
   const {activeSection} = useInvitationNavigation(opened, root);
+  const [story,guide] = experienceLinks(data);
   const links = [
-    ...experienceLinks(data),
-    {id:"mempelai", label:"Mempelai", show:v.couple}, {id:"acara", label:"Acara", show:v.events || v.maps},
+    {id:"mempelai", label:"Mempelai", show:v.couple}, story, {id:"acara", label:"Acara", show:v.events || v.maps}, guide,
     {id:"galeri", label:"Galeri", show:v.gallery && data.gallery.length}, {id:"rsvp", label:v.rsvp ? "RSVP" : "Ucapan", show:v.rsvp || v.guestbook},
     {id:"hadiah", label:"Hadiah", show:giftMethods(data)},
   ].filter(link => link.show);
@@ -38,6 +39,7 @@ export default function Template({data, number}: {data: InvitationData; number: 
       <div className={s.coverCard}><p className={s.eyebrow}>{m.name} / Nº {number}</p><span className={s.monogram}>{monogram}</span>
         <h1>{m.subject}</h1><p>{date}</p><p className={s.recipient}>Untuk {data.guest.name}</p><button type="button" data-open-invitation>Buka Undangan ↗</button>
       </div></InvitationCover> : <>
+      <ScrollReveal root={root}/>
       {v.navigation && links.length > 0 && <InvitationNavigation className={s.nav}>{links.map(link => <a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? "location" : undefined}>{link.label}</a>)}</InvitationNavigation>}
       {v.hero && <section className={s.hero} data-showcase="content">
         <figure><Image width={720} height={900} sizes="(min-width:768px) 50vw, 100vw" src={(data.coupleImage ?? data.cover).src} alt={(data.coupleImage ?? data.cover).alt}/></figure>
@@ -57,7 +59,7 @@ export default function Template({data, number}: {data: InvitationData; number: 
         <h3>{data.venue.name}</h3><p>{data.venue.address}</p>{v.maps && <VenueMap venue={data.venue}/>}
       </section>}
       <GuestGuide data={data}/>
-      {v.gallery && <Gallery images={data.gallery}>{({open}) => <section id="galeri" className={s.album}><small>Album · Studi ilustrasi</small><h2>{data.galleryTitle}</h2><div>
+      {v.gallery && <Gallery images={data.gallery}>{({open}) => <section id="galeri" className={s.album}><small>Album keluarga</small><h2>{data.galleryTitle}</h2><div>
         {data.gallery.map((photo,i) => <button key={photo.src} type="button" onClick={event => open(i,event.currentTarget)} aria-label={`Perbesar ${photo.title}`}><GalleryImage width={480} height={600} sizes="(min-width:768px) 28vw, 45vw" src={photo.src} alt={photo.alt}/><span>{photo.title}</span></button>)}
       </div></section>}</Gallery>}
       {(v.rsvp || v.guestbook) && <Responses data={data}/>}

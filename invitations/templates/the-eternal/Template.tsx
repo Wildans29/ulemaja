@@ -26,10 +26,12 @@ export default function Template({ data }: { data: InvitationData }) {
   const { activeSection, mobileMenu, menuButton, setMobileMenu, closeMenu } = useInvitationNavigation(opened, root);
   const { entries, add } = useGuestbook(data);
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
+  const [story,guide] = experienceLinks(data);
   const navigation = [
-    ...experienceLinks(data),
     { id: "couple", label: "Couple", show: v.couple },
+    story,
     { id: "event", label: "Event", show: v.events || v.maps },
+    guide,
     { id: "gallery", label: "Gallery", show: v.gallery && data.gallery.length > 0 },
     { id: "rsvp", label: "RSVP", show: v.rsvp },
     { id: "hadiah", label: "Hadiah", show: giftMethods(data) },
@@ -103,7 +105,7 @@ export default function Template({ data }: { data: InvitationData }) {
           }} className="sticky top-0 z-40 border-b border-[#DCCFB7]/70 bg-[#F8F5EC]/90 backdrop-blur-xl">
             <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-10">
               <a href="#top" onClick={closeMenu} className="font-serif text-xl tracking-[3px]">
-                {initial(first?.shortName)} <span className="text-[#B99A69]">&</span> {initial(second?.shortName)}<span className="mt-1 block text-[7px] tracking-[3px] text-[#92846B]">THE WEDDING</span>
+                {initial(first?.shortName)} <span className="text-[#80663E]">&</span> {initial(second?.shortName)}<span className="mt-1 block text-[9px] tracking-[2px] text-[#6A5B43]">THE WEDDING</span>
               </a>
 
               <div className="hidden items-center gap-7 text-[9px] tracking-[2px] text-[#77776D] xl:flex">
@@ -343,7 +345,7 @@ export default function Template({ data }: { data: InvitationData }) {
                 </div>
               )}
 
-              <RSVPForm config={data.rsvp} onEntry={add} onEdit={() => setRsvpSubmitted(false)} onSuccess={() => setRsvpSubmitted(true)} className="botanical-card mt-12 space-y-7 p-7 sm:p-10">
+              <RSVPForm config={data.rsvp} onEntry={add} onEdit={() => setRsvpSubmitted(false)} onSuccess={() => setRsvpSubmitted(true)} className="botanical-card mt-12 space-y-7 p-7 sm:p-10">{count => <>
                 <div>
                   <label htmlFor="guest-name" className="mb-3 block text-[9px] tracking-[3px] text-[#827D70]">
                     NAMA LENGKAP
@@ -364,6 +366,7 @@ export default function Template({ data }: { data: InvitationData }) {
                     {data.rsvp.attendanceOptions.map(option => <option key={option}>{option}</option>)}
                   </select>
                 </div>
+                {count}
 
                 <div>
                   <label htmlFor="guest-message" className="mb-3 block text-[9px] tracking-[3px] text-[#827D70]">
@@ -385,7 +388,7 @@ export default function Template({ data }: { data: InvitationData }) {
                 </button>
 
                 <p className="text-center text-[8px] tracking-[1px] text-[#999386]">DEMO · DATA BELUM DISIMPAN PERMANEN</p>
-              </RSVPForm>
+              </>}</RSVPForm>
             </div>
           </section>
           )}

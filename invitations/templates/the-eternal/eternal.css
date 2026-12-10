@@ -130,9 +130,12 @@
   box-shadow: 0 8px 25px rgba(38, 59, 50, 0.04);
 }
 
-/* Scroll reveal */
-:where(.eternal) .reveal-on-scroll.is-visible {
-  animation: botanicalNumber .65s ease-out;
+.eternal { overflow-wrap:anywhere; }
+.eternal .eternal-cover h1 { text-shadow:0 2px 18px #15281d80; }
+.eternal .eternal-gallery button:first-child { grid-column:span 2; aspect-ratio:8/5; }
+.eternal .eternal-gallery button { border:4px solid #fcfaf4; outline:1px solid #bcaa88; }
+@media(min-width:768px) {
+  .eternal .eternal-gallery button:first-child { grid-row:span 2; aspect-ratio:4/5; }
 }
 
 /* Countdown number animation */

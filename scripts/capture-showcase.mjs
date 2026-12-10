@@ -181,7 +181,8 @@ async function main() {
       if (browser.exitCode === null) browser.kill();
     }
     server?.kill();
-    await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // On Windows the browser's Crashpad helper can outlive its parent briefly.
+    await rm(profile, { recursive: true, force: true, maxRetries: 16, retryDelay: 250 });
   }
 }
 

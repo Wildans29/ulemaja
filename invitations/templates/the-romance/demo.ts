@@ -51,7 +51,12 @@ export const demo: InvitationData = {
     "accent": "#DCA5AD",
     "displayFont": "Georgia, serif"
   },
-  ...demoExperience("2028-05-20T09:00:00+07:00", [{name:"Blush", color:"#dca5ad"}, {name:"Peach", color:"#eed3cd"}], gallery[0]),
+  ...demoExperience("2028-05-20T09:00:00+07:00", [{name:"Blush", color:"#dca5ad"}, {name:"Peach", color:"#eed3cd"}], gallery[0], [
+    ["Setangkai aster", "Kertas pembungkus bunga pertama masih tersimpan di buku catatan kami."],
+    ["Album kecil", "Kami menyelipkan kelopak kering dan tiket perjalanan di halaman yang sama."],
+    ["Pita merah muda", "Sebuah kotak kecil terikat pita di antara buket bunga ulang tahun."],
+    ["Taman yang mekar", "Di tengah harum bunga kami ingin mengucap janji bersama Anda."],
+  ]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -92,10 +97,7 @@ export const demo: InvitationData = {
   gallery,
   "quote": "Kita tumbuh perlahan, seperti bunga yang mengenal musimnya.",
   "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
-  "music": {
-    "src": "",
-    "loop": true
-  },
+  music: { src: "", enabled: false, loop: true, title: "Piano dan dawai romantis", volumeControl: true },
   "guestbook": {
     "initialEntries": []
   },

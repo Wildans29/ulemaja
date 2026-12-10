@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { displayPrice } from "../../../invitations/pricing";
 import { BrandMark } from "../../../components/BrandMark";
 import { calendarEvent, streamUrl } from "../../../invitations/shared/experience";
 import type { Metadata } from "next";
@@ -41,7 +42,7 @@ async function TemplatePreviewContent({ params }: { params: Promise<{ slug: stri
 
   const template = getTemplate(slug);
   if (!template) notFound();
-  const formattedPrice = template.priceValue === null ? "Belum ditetapkan" : template.priceValue ? `Rp ${template.priceValue.toLocaleString("id-ID")}` : "Gratis";
+  const formattedPrice = displayPrice(template.priceValue);
   const data = template.defaultData;
   const features = [
     ["Desain responsif",true], ["Galeri interaktif",data.visible.gallery && data.gallery.length],
