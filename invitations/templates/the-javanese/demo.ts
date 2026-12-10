@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -12,7 +13,12 @@ export const demo: InvitationData = {
     intro: "Pawiwahan", story: "Dari dua rumah dan dua keluarga, kami melangkah menuju satu pendopo. Dengan hangat kami mengundang Anda menjadi saksi janji kami.",
   },
   theme: { name: "Luxury Javanese Heritage", paper: "#F5EFE3", ink: "#171410", accent: "#B89450", displayFont: "Georgia, serif" },
-  eventDate: "2027-08-21T09:00:00+07:00", timeZone: "Asia/Jakarta",
+  ...demoExperience("2028-08-19T09:00:00+07:00", [{name:"Bronze", color:"#8b6d38"}, {name:"Gading", color:"#f5efe3"}], image("couple", "Di pelataran", "Ilustrasi pasangan di depan pendopo."), [
+    ["Sore di pendopo", "Saat latihan karawitan usai, kami berbagi cerita di serambi."],
+    ["Bertamu", "Secangkir teh hangat membuka perkenalan dengan kedua keluarga."],
+    ["Lamaran keluarga", "Di ruang tengah, orang tua kami menyambut niat baik yang telah lama tumbuh."],
+    ["Janji di pelataran", "Dengan restu keluarga, kami melangkah bersama di bawah atap joglo."],
+  ]), timeZone: "Asia/Jakarta",
   people: [
     { name: "Laras Sekar Wening", shortName: "Laras", role: "Mempelai perempuan", parents: { father: "Arif Wicaksono", mother: "Ratri Utami" }, portrait: image("bride", "Laras", "Ilustrasi mempelai bersanggul dengan untaian melati.") },
     { name: "Bagas Adi Pranata", shortName: "Bagas", role: "Mempelai laki-laki", parents: { father: "Joko Prasetyo", mother: "Sri Wulandari" }, portrait: image("groom", "Bagas", "Ilustrasi mempelai mengenakan blangkon dan beskap.") },
@@ -35,6 +41,6 @@ export const demo: InvitationData = {
   ],
   quote: "Seperti tiang-tiang pendopo, kita berdiri berdampingan agar selalu ada ruang untuk pulang.",
   closing: "Terima kasih atas kehadiran dan doa restu Anda. Sampai bertemu di pendopo.",
-  music: { src: "", loop: true },
-  weddingGift: demoGift, rsvp: defaultRSVP, guestbook: { initialEntries: [] }, visible: allVisible,
+  music: { src: "", enabled: false, loop: true, title: "Gamelan instrumental lembut", volumeControl: true },
+  weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4}, guestbook: { initialEntries: [] }, visible: allVisible,
 };

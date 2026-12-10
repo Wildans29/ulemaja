@@ -1,48 +1,28 @@
 "use client";
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { InvitationData } from "../types";
 
-export function MusicPlayer({ music }: { music: InvitationData["music"] }) {
-  const [musicNotice, setMusicNotice] = useState("");
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-
-    if (!audio || !music.src) {
-      setMusicNotice("Musik belum tersedia. Undangan tetap dapat dinikmati tanpa musik.");
-      return;
-    }
-
-    if (musicPlaying) {
-      audio.pause();
-      setMusicPlaying(false);
-      return;
-    }
-
-    try {
-      await audio.play();
-      setMusicPlaying(true);
-      setMusicNotice("");
-    } catch {
-      setMusicPlaying(false);
-      setMusicNotice("Musik belum tersedia. Undangan tetap dapat dinikmati tanpa musik.");
-    }
-  };
-  return <>
-      <audio ref={audioRef} src={music.src || undefined} loop={music.loop} preload="none" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
-    <button
-      type="button"
-      onClick={toggleMusic}
-      aria-pressed={musicPlaying}
-      aria-label={musicPlaying ? "Matikan musik" : "Putar musik"}
-      className="fixed bottom-6 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-[#C6AD7C] bg-[#263B32] text-xl text-[#D9C49A] shadow-xl transition hover:scale-110"
-    >
-      <span className={musicPlaying ? "animate-spin" : ""}>♫</span>
-    </button>
-
-    {musicNotice && <div role="status" className="eternal-music-note fixed right-4 bottom-20 z-50 max-w-72 border bg-white p-4 text-sm text-black">
-      {musicNotice} <button type="button" onClick={() => setMusicNotice("")} aria-label="Tutup informasi musik">×</button>
-    </div>}
-  </>;
+export function MusicPlayer({music}: {music: InvitationData["music"]}) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing,setPlaying] = useState(false);
+  const [failed,setFailed] = useState(false);
+  const [notice,setNotice] = useState("");
+  useEffect(() => {
+    const element = audio.current;
+    return () => { element?.pause(); };
+  }, [music.src]);
+  if (!music.src || music.enabled === false) return null;
+  async function toggle() {
+    if (!audio.current) return;
+    if (playing) { audio.current.pause(); return; }
+    try { await audio.current.play(); setNotice(""); }
+    catch { setNotice("Audio tidak dapat diputar di perangkat ini."); }
+  }
+  return <details className="fixed right-3 z-30 max-w-[85vw] rounded-xl border border-stone-400 bg-stone-950 p-2 text-sm text-stone-50 shadow-lg" style={{bottom:"max(.75rem,env(safe-area-inset-bottom))"}}>
+    <summary className="min-h-11 cursor-pointer p-3">Musik {playing && <span aria-hidden="true" className="motion-safe:animate-pulse">♫</span>}</summary>
+    <audio ref={audio} preload="none" src={music.src} loop={music.loop} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setFailed(true);setNotice("Musik tidak tersedia.");}}/>
+    <p>{music.title || "Musik undangan"}</p><button type="button" disabled={failed} aria-pressed={playing} className="min-h-11 underline" onClick={toggle}>{playing ? "Jeda musik" : "Putar musik"}</button>
+    {music.volumeControl && <label className="grid">Volume<input type="range" min="0" max="1" step="0.05" defaultValue="1" onChange={e=>{if(audio.current) audio.current.volume=Number(e.target.value);}}/></label>}
+    <p role="status">{notice}</p>
+  </details>;
 }

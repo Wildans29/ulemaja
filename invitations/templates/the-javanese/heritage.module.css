@@ -30,6 +30,9 @@
 .invite::before,.invite::after { content:""; display:block; height: .7rem; width: 55%; margin: .4rem auto 1.6rem; background: url("/images/templates/the-javanese/parang.svg") center/32px 22px; border-block: 1px solid var(--bronze); }
 .invite::after { margin: 1.6rem auto .4rem; }
 .invite .seal { margin-block: 1.6rem 1rem; }
+.invite .seal::after { content:""; display:block; width:140%; height:100%; margin-left:-20%; border-bottom:1px solid var(--bronze); }
+.hero figure { outline:3px double var(--bronze); outline-offset:6px; }
+.gallery button:first-child { grid-column:span 2; aspect-ratio:1.6; }
 .invite h1 { margin: .18em 0 .32em; }
 .invite hr { width: 3rem; margin: 1.5rem auto 1rem; border-color: var(--bronze); }
 .invite button,.form button,.map a { display: inline-block; padding: .8rem 1.6rem; min-height: 46px; margin-top: 1rem; background: var(--champagne); color: var(--ink); border: 1px solid var(--accent); cursor: pointer; }

@@ -11,6 +11,17 @@ The Eternal adalah acuan **perilaku**, bukan layout wajib. Template memilih urut
 
 ## Kontrak data
 
+### Pengalaman tamu (Phase 2)
+
+`loveStory`, `saveTheDate`, `dressCode`, `liveStreaming`, `sharing` dan `personalization` bersifat opsional serta memiliki `enabled`. Data lama tetap valid. Gunakan `experienceLinks`, `LoveStory`, dan `GuestGuide` di renderer. Pengurutan visual milik renderer; aturan kalender, penerima, dan URL streaming berada di `shared/experience.ts`. `demoExperience` hanya menyusun data fiktif untuk enam edisi utama. Jangan gunakan default demo pada undangan personal di masa depan.
+
+- `eventDate`, `eventEnd`, serta override kalender adalah waktu ISO dengan offset eksplisit; `timeZone` ialah zona IANA. Google Calendar dan `.ics` memakai instant UTC yang sama. Countdown berhenti menghitung detik setelah mulai dan memperbarui status satu kali saat selesai.
+- Route demo menunggu `searchParams` di dalam Suspense. `to` menerima satu nama Unicode, maksimum 80 code point; data dasar registry tidak dimutasi. Share selalu mulai dengan URL demo kanonis umum. `sharing.includeGuest` dan personalisasi aktif mengizinkan pilihan eksplisit untuk menambahkan `to`. Demo memakai `noindex` dan `no-referrer`; sitemap hanya memuat halaman publik kanonis.
+- `proxy.ts` memeriksa slug tunggal lewat registry sebelum respons mulai streaming. Slug yang salah ditulis ulang ke 404 bermerek. Alias lama tetap dikenali; proxy tidak membaca nama penerima.
+- `dressCode.palette` berisi pasangan nama dan warna, `references` berupa `InvitationImage[]`. `liveStreaming` memerlukan URL HTTPS tanpa kredensial. Jadwal ditampilkan di zona acara dan tidak menyatakan siaran sedang aktif.
+- `rsvp.maxGuests` mengaktifkan input jumlah tamu opsional, 1 sampai batas konfigurasi. `Wish.guestCount` mengikuti entri baru. Semua konfirmasi dan ucapan hilang ketika halaman dimuat ulang.
+- `music.enabled`, `title`, dan `volumeControl` opsional. `src: ""` menyembunyikan pemutar. Untuk distribusi, siapkan rekaman original/berlisensi yang **mencakup hak komposisi dan rekaman**, penggunaan web komersial, serta kebutuhan atribusi. Simpan bukti izin, judul, kreator, dan ketentuan distribusi sebelum menambahkan file lokal. Pilihan artistik: piano akustik (Eternal), piano solo (Minimalist), gamelan lembut (Javanese), string quartet (Royale), gitar/piano ringan (Romance), ambient instrumental (Cinematic). Tidak ada lagu yang dibundel saat ini.
+
 Kurasi homepage mengikuti `edition` 01–06: Eternal (botani), Minimalist (monokrom), Javanese (pendopo), Royale (klasik Eropa), Romance (taman bunga), Cinematic (film). Katalog juga memuat produk lama pada edisi 07–10. ID produk stabil terpisah dari nomor edisi. `getTemplate("garden-of-love")` mengembalikan entri Minimalist yang sama; jangan mendaftarkan kartu kedua untuk alias. Harga premium baru yang belum ditetapkan memakai `priceValue: null`, berbeda dari `0` untuk produk gratis.
 
 Keluarga `invitations/layouts/folio/` memakai kontrak dan interaksi shared yang sama dengan renderer khusus. `folio.module.css` menentukan komposisi per slug; `layouts/editorial/Responses.tsx` menyediakan komposisi RSVP/buku tamu untuk kedua keluarga. Wedding Gift mengikuti token per tema. `GalleryImage` memberi fallback teks saat aset galeri gagal dimuat, dan dialog bersama menampilkan indeks terhadap jumlah gambar aktual.

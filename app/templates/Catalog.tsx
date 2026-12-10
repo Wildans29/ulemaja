@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { BrandMark } from "../../components/BrandMark";
 import { TemplateShowcase } from "../../components/templates/TemplateShowcase";
 import type { CatalogItem } from "../../invitations/registry";
 
@@ -36,7 +37,7 @@ export default function Catalog({ designs }: { designs: CatalogItem[] }) {
       <header className="sticky top-0 z-30 border-b border-[#e8e2d7] bg-[#F8F6F0]/95 backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-6 md:px-12">
           <Link href="/" className="font-serif text-2xl font-bold tracking-[3px]">
-            ULEMAJA<span className="text-[#B99A69]">.</span>
+            <BrandMark/>ULEMAJA<span className="text-[#B99A69]">.</span>
             <span className="mt-1 block font-sans text-[8px] font-normal tracking-[3px]">DIGITAL INVITATION</span>
           </Link>
 

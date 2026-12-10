@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# ULEMAJA
 
-## Getting Started
+**Setiap Momen, Ada Cerita.** Frontend katalog undangan digital di ulemaja.id. Enam edisi pernikahan dan empat produk katalog lain memakai satu registry, data lokal, dan route preview bersama.
 
-First, run the development server:
+## Menjalankan project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Gunakan Node.js 22+ dan npm. Jalankan `npm ci`, lalu `npm run dev`. Untuk produksi lokal jalankan `npm run build` dan `npm start`. `SITE_URL` opsional (default `https://ulemaja.id`) menentukan origin metadata, robots, dan sitemap pada waktu build. Tidak memerlukan kredensial layanan eksternal.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `/templates` — katalog.
+- `/templates/the-eternal` — pratinjau ponsel, desktop, dan informasi produk.
+- `/demo/the-eternal?to=Bapak+Andi` — contoh sampul personal. Nama tidak disimpan. Tamu dapat membuka kalender, menyalin tautan, serta mencoba RSVP dan Wedding Gift fiktif.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verifikasi dan aset
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Jalankan `npm run test:unit` untuk utilitas dan `npm run test:e2e` sesudah build untuk alur Playwright produksi. Gunakan Chromium Playwright atau `SHOWCASE_BROWSER`. [Laporan QA](docs/FRONTEND_QA_REPORT.md), [checklist rilis](docs/FRONTEND_RELEASE_CHECKLIST.md), dan [inventaris aset](docs/ASSET_INVENTORY.md) memisahkan hasil uji dari persetujuan yang masih diperlukan.
 
-## Learn More
+Jalankan `npm run lint`, `npx tsc --noEmit`, `npm run build`. Setelah mengubah tampilan, jalankan `npm run showcase:capture` atau `npm run showcase:capture -- the-eternal` dengan Chromium/Chrome/Edge lokal, lalu build ulang. Capture memproduksi dua WebP ponsel serta satu JPEG desktop per slug.
 
-To learn more about Next.js, take a look at the following resources:
+Semua 36 gambar galeri pernikahan saat ini **ilustrasi**, bukan fotografi final. Tidak ada rekaman musik atau URL siaran aktif yang dibundel. Demo tidak menyimpan data online atau memproses pembayaran.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Lihat [arsitektur dan lisensi musik](docs/TEMPLATE_ARCHITECTURE.md), [panduan template](docs/TEMPLATE_DEVELOPMENT_GUIDE.md), [standar desain](docs/DESIGN_STANDARDS.md), dan [brief fotografi](docs/GALLERY_ASSET_PROMPTS.md).

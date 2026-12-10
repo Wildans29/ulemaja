@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -50,7 +51,12 @@ export const demo: InvitationData = {
     "accent": "#A69B8B",
     "displayFont": "Georgia, serif"
   },
-  "eventDate": "2027-02-20T09:00:00+07:00",
+  ...demoExperience("2028-07-15T09:00:00+07:00", [{name:"Taupe", color:"#a69b8b"}, {name:"Silver", color:"#c8c5be"}], gallery[0], [
+    ["Adegan pembuka", "Lampu bioskop baru padam ketika kami menyadari nomor kursi yang tertukar."],
+    ["Jalan pulang", "Diskusi film berlanjut sampai halte terakhir dan menjadi kebiasaan."],
+    ["Tanpa naskah", "Saat matahari turun di tepi pantai, tidak ada dialog yang perlu dihafal."],
+    ["Babak berikutnya", "Kamera berhenti, tetapi cerita kami bersama keluarga baru dimulai."],
+  ]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -79,9 +85,9 @@ export const demo: InvitationData = {
   ],
   "venue": {
     "name": "Pantai Parangtritis",
-    "city": "Yogyakarta",
-    "address": "Pantai Parangtritis, Yogyakarta",
-    "mapQuery": "Pantai Parangtritis, Yogyakarta"
+    "city": "Bantul",
+    "address": "Pantai Parangtritis, Desa Parangtritis, Kretek, Kabupaten Bantul, DI Yogyakarta",
+    "mapQuery": "Pantai Parangtritis, Pantai Parangtritis, Desa Parangtritis, Kretek, Kabupaten Bantul, DI Yogyakarta"
   },
   "guest": {
     "name": "Tamu Undangan"
@@ -91,12 +97,9 @@ export const demo: InvitationData = {
   gallery,
   "quote": "Dari semua adegan, aku memilih tinggal di sisimu.",
   "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
-  "music": {
-    "src": "",
-    "loop": true
-  },
+  music: { src: "", enabled: false, loop: true, title: "Instrumental sinematik ambient", volumeControl: true },
   "guestbook": {
     "initialEntries": []
   },
-  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+  visible: allVisible, weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4},
 };

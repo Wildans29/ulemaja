@@ -19,6 +19,7 @@ export interface Schedule {
 }
 
 export interface Wish {
+  guestCount?: number;
   id: number;
   name: string;
   message: string;
@@ -35,6 +36,8 @@ export interface BankGiftAccount {
 }
 
 export interface PhysicalGiftAddress {
+  id?: string;
+  label?: string;
   recipientName: string;
   address: string;
   district?: string;
@@ -51,7 +54,7 @@ export interface WeddingGiftConfig {
   title?: string;
   description?: string;
   bankTransfer: { enabled: boolean; accounts: BankGiftAccount[] };
-  physicalGift: { enabled: boolean; shippingAddress?: PhysicalGiftAddress };
+  physicalGift: { enabled: boolean; shippingAddress?: PhysicalGiftAddress; shippingAddresses?: PhysicalGiftAddress[] };
 }
 
 export const sections = [
@@ -80,8 +83,15 @@ export interface InvitationData {
   galleryTitle: string;
   quote: string;
   closing: string;
-  music: { src: string; loop: boolean };
-  rsvp: { attendanceOptions: string[]; maxName: number; maxMessage: number };
+  eventEnd?: string;
+  loveStory?: { enabled: boolean; title: string; milestones: { date: string; title: string; description: string; image?: InvitationImage }[] };
+  saveTheDate?: { enabled: boolean; title?: string; description?: string; start?: string; end?: string; location?: string };
+  dressCode?: { enabled: boolean; title: string; instructions: string; palette: { name: string; color: string }[]; references?: InvitationImage[] };
+  liveStreaming?: { enabled: boolean; platform: string; title: string; description: string; schedule: string; url: string };
+  sharing?: { enabled: boolean; includeGuest?: boolean };
+  personalization?: { enabled: boolean };
+  music: { src: string; loop: boolean; enabled?: boolean; title?: string; volumeControl?: boolean };
+  rsvp: { attendanceOptions: string[]; maxName: number; maxMessage: number; maxGuests?: number };
   guestbook: { initialEntries: Wish[] };
   weddingGift?: WeddingGiftConfig;
   visible: Record<Exclude<Feature, "weddingGift">, boolean> & { weddingGift?: boolean };

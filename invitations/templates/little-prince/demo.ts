@@ -72,7 +72,7 @@ export const demo: InvitationData = {
   quote: "Langkah kecil seorang penjelajah.",
   closing: "Sampai jumpa di orbit berikutnya.",
   music: {
-    src: "/music/little-prince.mp3",
+    src: "",
     loop: true
   },
   guestbook: {

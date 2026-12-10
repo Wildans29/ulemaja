@@ -77,7 +77,7 @@ export const demo: InvitationData = {
   quote: "Satu senja yang ingin kami simpan.",
   closing: "Terima kasih telah menjadi saksi.",
   music: {
-    src: "/music/golden-hour.mp3",
+    src: "",
     loop: true
   },
   guestbook: {

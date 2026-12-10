@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTemplate } from "../../../invitations/registry";
+import { guestName } from "../../../invitations/shared/experience";
+import Link from "next/link";
 
-export default function DemoPage({ params }: { params: Promise<{ slug: string }> }) {
+export const metadata = { robots: {index:false,follow:true}, referrer:"no-referrer" } as const;
+type Props = PageProps<"/demo/[slug]">;
+export default function DemoPage(props: Props) {
   return (
     <Suspense
       fallback={
@@ -11,16 +15,20 @@ export default function DemoPage({ params }: { params: Promise<{ slug: string }>
         </main>
       }
     >
-      <DemoContent params={params} />
+      <DemoContent {...props} />
     </Suspense>
   );
 }
 
-async function DemoContent({ params }: { params: Promise<{ slug: string }> }) {
+async function DemoContent({ params, searchParams }: Props) {
   const { slug } = await params;
 
   const template = getTemplate(slug);
   if (!template) notFound();
   const { default: Template } = await template.loadComponent();
-  return <Template key={slug} data={template.defaultData} number={String(template.edition).padStart(2, "0")} />;
+  const base = template.defaultData;
+  const recipient = base.personalization?.enabled ? guestName((await searchParams).to) : "";
+  const data = recipient ? {...base,guest:{...base.guest,name:recipient}} : base;
+  return <><Template key={`${slug}:${recipient}`} data={data} number={String(template.edition).padStart(2, "0")} />
+    <aside aria-label="Navigasi demo" className="bg-[#182e24] px-6 py-4 text-center text-sm text-[#f8f5ec]"><Link className="inline-flex min-h-11 items-center" href="/templates">← Kembali ke katalog ULEMAJA</Link></aside></>;
 }

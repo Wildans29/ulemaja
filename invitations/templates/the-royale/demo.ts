@@ -1,3 +1,4 @@
+import { demoExperience } from "../../shared/demoExperience";
 import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 import { demoGift } from "../../shared/demoGift";
 
@@ -50,7 +51,12 @@ export const demo: InvitationData = {
     "accent": "#BFA16C",
     "displayFont": "Georgia, serif"
   },
-  "eventDate": "2027-02-20T09:00:00+07:00",
+  ...demoExperience("2028-03-18T09:00:00+07:00", [{name:"Champagne", color:"#e3cda6"}, {name:"Wine", color:"#682a3c"}], gallery[0], [
+    ["Nada pembuka", "Dua kursi bersebelahan di sebuah resital mempertemukan kami."],
+    ["Sepucuk surat", "Surat bertinta biru menyusul setiap perjalanan kami yang berjauhan."],
+    ["Di ambang aula", "Selepas konser, sebuah pertanyaan kecil mengubah arah hidup kami."],
+    ["Jamuan keluarga", "Malam ini meja panjang terisi oleh mereka yang menyaksikan kisah kami."],
+  ]),
   "timeZone": "Asia/Jakarta",
   "people": [
     {
@@ -80,8 +86,8 @@ export const demo: InvitationData = {
   "venue": {
     "name": "Gedung Merdeka",
     "city": "Bandung",
-    "address": "Gedung Merdeka, Bandung",
-    "mapQuery": "Gedung Merdeka, Bandung"
+    "address": "Jl. Asia Afrika No. 65, Braga, Sumur Bandung, Kota Bandung, Jawa Barat",
+    "mapQuery": "Gedung Merdeka, Jl. Asia Afrika No. 65, Braga, Sumur Bandung, Kota Bandung, Jawa Barat"
   },
   "guest": {
     "name": "Tamu Undangan"
@@ -91,12 +97,9 @@ export const demo: InvitationData = {
   gallery,
   "quote": "Di tengah riuh pesta, aku selalu menemukan suaramu.",
   "closing": "Terima kasih telah menjadi bagian dari cerita kami.",
-  "music": {
-    "src": "",
-    "loop": true
-  },
+  music: { src: "", enabled: false, loop: true, title: "Instrumental orkestra elegan", volumeControl: true },
   "guestbook": {
     "initialEntries": []
   },
-  visible: allVisible, weddingGift: demoGift, rsvp: defaultRSVP,
+  visible: allVisible, weddingGift: demoGift, rsvp: {...defaultRSVP,maxGuests:4},
 };

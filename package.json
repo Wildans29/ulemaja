@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:unit": "playwright test --project=unit",
+    "test:e2e": "playwright test --project=chromium",
     "showcase:capture": "node scripts/capture-showcase.mjs"
   },
   "dependencies": {
@@ -15,11 +17,12 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
     "postcss": "^8.5.34",
     "tailwindcss": "4.3.3",

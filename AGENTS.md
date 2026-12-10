@@ -39,6 +39,11 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Pengembangan template ULEMAJA
 
+- Bagikan tautan umum secara default. `includeGuest` mengizinkan opsi personal, bukan persetujuan untuk membagikan nama secara otomatis. Jumlah tamu hanya untuk kehadiran afirmatif; validasi ulang kombinasi pada submit.
+- Ikuti `docs/FRONTEND_RELEASE_CHECKLIST.md` sebelum rilis. Jalankan tes unit dan E2E terhadap build produksi; samakan urutan navigasi dengan DOM.
+
+- Fitur Phase 2 opsional pada `InvitationData`: timeline, kalender, dress code, streaming, berbagi, personalisasi dan pengaturan audio. Render dari konfigurasi yang sama dengan navigasi. Baca `to` di dalam Suspense, jangan cache data penerima. Jangan mengaktifkan audio/streaming demo tanpa sumber sah.
+
 - Homepage mengkurasi edisi 01–06 dari registry. Pertahankan alias `garden-of-love` ke `the-minimalist`. Enam galeri berbeda adalah standar **demo**, bukan validasi minimum `InvitationData`. Gunakan `gallery-01.webp` … `gallery-06.webp` dan dokumentasikan placeholder di `docs/GALLERY_ASSET_PROMPTS.md`.
 
 - Setiap renderer mendukung 15 bagian: cover, navigasi, hero, kutipan, mempelai, countdown, acara, Maps, galeri, RSVP, Wedding Gift, guestbook, penutup, musik, dan branding. Gunakan `WeddingGift` bersama untuk transfer bank dan hadiah fisik; sinkronkan navigasi dengan `giftMethods(data)`. Demo hanya memakai data hadiah fiktif.

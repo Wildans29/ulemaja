@@ -72,7 +72,7 @@ export const demo: InvitationData = {
   quote: "Satu orbit baru. Semua warna favoritku.",
   closing: "Pulang bawa cerita, ya!",
   music: {
-    src: "/music/pure-celebration.mp3",
+    src: "",
     loop: true
   },
   guestbook: {

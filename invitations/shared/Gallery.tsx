@@ -4,10 +4,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { InvitationImage } from "../types";
 import type { ImageProps } from "next/image";
 
-export function GalleryImage(props: ImageProps) {
+export function GalleryImage({loadingLabel, ...props}: ImageProps & { loadingLabel?: string }) {
   const [failed, setFailed] = useState<ImageProps["src"]>();
-  if (failed === props.src) return <span className="relative block bg-stone-100 p-4 text-sm text-stone-800">{props.alt || "Gambar belum tersedia"}</span>;
-  return <Image {...props} alt={props.alt} onError={() => setFailed(props.src)}/>;
+  const [loaded,setLoaded] = useState<ImageProps["src"]>();
+  if (failed === props.src) return <span role="img" aria-label={props.alt || "Gambar belum tersedia"}
+    style={props.fill ? {position:"absolute",inset:0} : {aspectRatio:`${props.width} / ${props.height}`}}
+    className="grid w-full place-content-center bg-stone-100 p-4 text-center text-sm text-stone-800">
+    {props.alt || "Gambar belum tersedia"}
+  </span>;
+  return <>{loadingLabel && loaded !== props.src && <span role="status" className="font-serif text-xl italic text-stone-600">{loadingLabel}</span>}
+    <Image {...props} aria-busy={loaded !== props.src} alt={props.alt} onLoad={()=>setLoaded(props.src)} onError={() => setFailed(props.src)}/></>;
 }
 
 interface GalleryControls {
@@ -76,6 +82,7 @@ export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, gall
       <button
         type="button"
         aria-label="Foto sebelumnya"
+        hidden={gallery.length < 2}
         onClick={(event) => {
           event.stopPropagation();
           setSelectedPhoto((selectedPhoto - 1 + gallery.length) % gallery.length);
@@ -105,10 +112,8 @@ export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, gall
           }
         }}
       >
-        <span className="font-serif text-7xl text-[#A58A60]">{selectedPhoto + 1}</span>
-
-        <GalleryImage fill
-          sizes="448px" src={gallery[selectedPhoto].src}
+        <GalleryImage fill loadingLabel="Memuat gambar…"
+          sizes="(max-width: 488px) 92vw, 448px" src={gallery[selectedPhoto].src}
           alt={gallery[selectedPhoto].alt}
           className="absolute inset-0 h-full w-full object-contain"
         />
@@ -117,6 +122,7 @@ export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, gall
       <button
         type="button"
         aria-label="Foto berikutnya"
+        hidden={gallery.length < 2}
         onClick={(event) => {
           event.stopPropagation();
           setSelectedPhoto((selectedPhoto + 1) % gallery.length);

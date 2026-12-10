@@ -15,6 +15,8 @@ Untuk edisi berikutnya, pilih **ID dan nomor edisi yang belum terpakai**; 07–1
 
 ## Showcase smartphone
 
+Capture juga menghasilkan `preview-desktop.jpg` (1200 × 630) untuk opsi desktop dan Open Graph. Gunakan data demo tanpa `to` untuk seluruh screenshot. Setelah capture pertama untuk slug baru, rebuild sebelum deployment agar seluruh aset terdeteksi pada startup produksi.
+
 Setiap template baru mendukung semua 15 `sections` di `invitations/types.ts`, termasuk Wedding Gift. Tambahkan konfigurasi hadiah contoh pada `demo.ts`; jangan gunakan rekening atau alamat pribadi. Periksa dua metode, satu metode, serta section dan navigasi ketika konfigurasi kosong/nonaktif.
 
 Sebelum menerbitkan kartu baru atau sesudah mengubah desain, perbarui screenshot dari build produksi lokal:
@@ -29,3 +31,8 @@ Untuk memperbarui satu kartu saja: `npm run showcase:capture -- the-eternal`. Gu
 Alat ini membuka server dan browser sementara, membaca tautan demo dari katalog, lalu mengambil dua screenshot 390 × 844 px. Pada renderer, beri section sampul atribut `data-showcase="cover"` dan satu section isi `data-showcase="content"`. Cover modal memakai tombol `data-open-invitation`. Pastikan kedua section aktif pada data demo. Setelah font dan gambar yang terlihat siap, hasil ditulis sebagai `preview-cover.webp` dan `preview-content.webp` di `public/images/templates/<slug>/`. Periksa hasilnya sebelum menerbitkan kartu.
 
 `define()` di registry membentuk URL `preview.coverImage` dan `preview.contentImage` dari slug, memakai `background` dari entri dan `accentColor` dari tema. Gunakan `TemplateShowcase` untuk grid dan `DualPhoneMockup` untuk sorotan hero. Tautan visual membuka detail produk, sedangkan **Live Preview** pada kartu membuka `demoRoute`. Periksa kedua layar, fokus keyboard, reduced motion, dan grid satu/dua/tiga kolom pada semua viewport standar.
+## Pemeriksaan integrasi
+
+Sisipkan tautan Kisah dan Panduan pada posisi section sebenarnya. Pasang satu `ScrollReveal` setelah cover terbuka. Untuk RSVP gunakan `RSVPForm`; tempatkan slot jumlah tamu setelah pilihan kehadiran. Cerita fiktif, judul trek dan palet milik masing-masing dataset. Jangan memasang `src` musik sampai berkas dan hak pemakaian diverifikasi.
+
+Jalankan [checklist rilis](FRONTEND_RELEASE_CHECKLIST.md) untuk katalog, demo, alias, harga kosong dan metadata. Definisi paket konsep ada di `invitations/pricing.ts`; harga produk tetap berasal dari registry.

@@ -44,3 +44,6 @@ Uji homepage, sampul, isi, navigasi dan album pada **320, 360, 375, 390, 430, 76
 - Musik opsional: `public/music/the-eternal.mp3`. Gunakan foto dan rekaman dengan izin publikasi katalog. Nama keluarga, tanggal, waktu, dan venue pada demo merupakan contoh.
 - Periksa lebar **360, 375, 390, 430, 768, 1024, dan 1440 px**, serta satu layar pendek dengan cover yang perlu digulir. Cek nama panjang, target sentuh, crop gambar, tampilan dialog, urutan Tab, dan empat kolom countdown.
 - Uji alur katalog → preview → demo dari build produksi. Coba RSVP kosong dan hanya-spasi, ucapan panjang, semua kontrol galeri, audio hilang/tersedia, dan link arah. Catat hasil lint global terpisah dari hasil build dan uji browser.
+## Pemeriksaan visual Phase 3
+
+Sebelum mengganti aset, cocokkan komposisi: album botani berbingkai ivory, garis editorial monokrom, panel pendopo berukir, lengkung dan monogram kerajaan, album bunga berlapis, atau prolog layar lebar. Konten harus terbaca sebelum animasi dan dengan reduced motion. Pastikan navigasi tetap terjangkau saat nama panjang dan layar pendek. Lihat [inventaris](ASSET_INVENTORY.md) serta [laporan](FRONTEND_QA_REPORT.md).
