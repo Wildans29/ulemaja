@@ -6,7 +6,13 @@ const products = catalogItems();
 const widths = [320,360,375,390,430,768,1024,1440,1920];
 
 async function fits(page:Page) {
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // Measure after resize handlers and the following layout have both run.
+  const {content,viewport} = await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+    return {content:document.documentElement.scrollWidth,viewport:innerWidth};
+  });
+  expect(content,`Horizontal overflow at ${viewport}px`).toBeLessThanOrEqual(viewport);
 }
 
 test.beforeEach(async ({page})=>{
@@ -102,13 +108,13 @@ test("calendar-day boundaries in Jakarta",async({page})=>{
 });
 
 test("missing lightbox asset and touch gesture", async({page})=>{
-  await page.route(/gallery-01\.webp|gallery-01%2Ewebp/i,route=>route.abort());
+  await page.route(/gallery-01(?:\.|%2E)jpg/i,route=>route.abort());
   await page.goto("/demo/the-minimalist");
   await page.locator("[data-open-invitation]").click();
   const trigger = page.locator("#galeri button").first();
   await trigger.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText(/Studi ilustrasi/i)).toBeVisible();
+  await expect(dialog.getByRole("img",{name:/Kedua pengantin saling menatap/})).toHaveText("Kedua pengantin saling menatap, dengan buket bunga di antara mereka.");
   const frame = dialog.locator("div").first();
   await frame.evaluate(target=>{
     const point = (x:number) => new Touch({target,identifier:1,clientX:x,clientY:120});
@@ -156,10 +162,15 @@ for (const item of products.filter(item=>item.edition<=6)) {
     await stress.evaluateAll((nodes,values)=>nodes.forEach((node,i)=>{node.textContent=values[i];}),original);
     await page.setViewportSize({width:1920,height:844});
     const guide = page.locator("#panduan");
+    const minimalist = item.slug === "the-minimalist";
+    if (minimalist) {
+      await expect(menu).toHaveAttribute("aria-expanded","false");
+      await menu.click();
+    }
     await page.locator("nav a[href='#panduan']:visible").first().click();
     await expect(page).toHaveURL(/#panduan$/);
     await expect(guide).toBeFocused();
-    await expect(page.locator("nav a[href='#panduan']:visible").first()).toHaveAttribute("aria-current","location");
+    await expect(minimalist ? menu : page.locator("nav a[href='#panduan']:visible").first()).toHaveAttribute("aria-current","location");
     const share = guide.getByRole("link",{name:/WhatsApp/});
     expect(new URL((await share.getAttribute("href"))!).searchParams.get("text")).toMatch(new RegExp(`${item.demoRoute}$`));
     await guide.getByLabel("Jenis tautan").selectOption("personal");
@@ -179,9 +190,9 @@ for (const item of products.filter(item=>item.edition<=6)) {
     await page.locator("[name=message]").fill("Salam dari keluarga fiktif.");
     await page.locator("form button").last().click();
     await expect(page.locator("article").filter({hasText:"Tamu QA"}).first()).toContainText("Salam dari keluarga fiktif.");
-    await page.getByText("Transfer Bank",{exact:true}).click();
-    await page.getByRole("button",{name:"Salin Nomor Rekening"}).first().click();
-    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("0000DEMO01");
+    if (!minimalist) await page.getByText("Transfer Bank",{exact:true}).click();
+    await page.getByRole("button",{name:minimalist?"Salin Rekening":"Salin Nomor Rekening"}).first().click();
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(minimalist?"0000000001":"0000DEMO01");
     await gallery.first().click();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("dialog")).toContainText("2 / 6");

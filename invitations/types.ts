@@ -1,10 +1,12 @@
 export interface InvitationImage {
+  objectPosition?: string;
   src: string;
   alt: string;
   title: string;
 }
 
 export interface Person {
+  instagram?: string; // Handle, with or without @
   name: string;
   shortName: string;
   role: string;
@@ -83,6 +85,8 @@ export interface InvitationData {
   galleryTitle: string;
   quote: string;
   closing: string;
+  closingImage?: InvitationImage;
+  closingQuote?: string;
   eventEnd?: string;
   loveStory?: { enabled: boolean; title: string; milestones: { date: string; title: string; description: string; image?: InvitationImage }[] };
   saveTheDate?: { enabled: boolean; title?: string; description?: string; start?: string; end?: string; location?: string };

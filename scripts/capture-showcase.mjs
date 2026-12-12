@@ -102,15 +102,26 @@ async function capture(page, base, slug) {
   const pathname = `/demo/${slug}`;
   await page.send("Page.navigate", { url: base + pathname });
   await page.wait(`location.pathname === ${JSON.stringify(pathname)} && document.readyState === "complete" && document.querySelector('[data-showcase="cover"]')?.getBoundingClientRect().height > 0`);
+  if (slug === "the-minimalist") {
+    await page.evaluate(`(() => {
+      const style = document.createElement("style");
+      style.textContent = "[data-music], [data-invitation-nav], nextjs-portal {display:none!important}";
+      document.head.append(style);
+    })()`);
+  }
 
   async function screenshot(format = "webp") {
     await page.evaluate(`(async () => {
       await document.fonts.ready;
+      await Promise.all(document.getAnimations()
+        .filter(a => a.playState === "running" && Number.isFinite(a.effect?.getComputedTiming().endTime))
+        .map(a => a.finished.catch(() => {})));
       const visible = [...document.images].filter(image => {
         const rect = image.getBoundingClientRect();
         return rect.width && rect.top < innerHeight && rect.bottom > 0;
       });
       await Promise.all(visible.map(image => image.decode()));
+      if (visible.some(image => !image.naturalWidth)) throw Error("Gambar preview gagal dimuat.");
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     })()`);
     const shot = await page.send("Page.captureScreenshot", { format, quality: 88 });
@@ -118,13 +129,24 @@ async function capture(page, base, slug) {
   }
 
   const cover = await screenshot();
-  // Re-attempt the opening button while React hydrates; inline covers already
-  // have their content mounted and do not need a click.
-  await page.wait(`(() => {
-    if (document.querySelector('[data-showcase="content"]')) return true;
-    document.querySelector("button[data-open-invitation]")?.click();
-    return false;
-  })()`);
+  // Dispatch trusted input after hydration; inline covers already contain the spread.
+  const deadline = Date.now() + timeout;
+  while (!await page.evaluate(`!!document.querySelector('[data-showcase="content"]')`)) {
+    if (Date.now() > deadline) throw Error(`Cover ${slug} tidak terbuka.`);
+    const point = await page.evaluate(`(() => {
+      const button = document.querySelector("button[data-open-invitation]");
+      if (!button) return null;
+      button.scrollIntoView({block:"nearest",behavior:"instant"});
+      const {left,top,width,height} = button.getBoundingClientRect();
+      return {x:left+width/2,y:top+height/2};
+    })()`);
+    if (point) {
+      for (const type of ["mousePressed","mouseReleased"]) {
+        await page.send("Input.dispatchMouseEvent", {type,...point,button:"left",clickCount:1});
+      }
+    }
+    await delay(150);
+  }
   await page.evaluate(`document.querySelector('[data-showcase="content"]').scrollIntoView({behavior:"instant"})`);
   const content = await screenshot();
   await page.send("Emulation.setDeviceMetricsOverride", {width:1200,height:630,deviceScaleFactor:1,mobile:false});
@@ -164,6 +186,10 @@ async function main() {
     const debuggerUrl = await endpoint(browser, browser.stderr, /DevTools listening on (ws:\/\/[^\s]+)\s/);
     const tabs = await (await fetch(`http://${new URL(debuggerUrl).host}/json/list`)).json();
     page = await connect(tabs.find(tab => tab.type === "page").webSocketDebuggerUrl);
+    // Only this temporary browser context gets silent playback.
+    await page.send("Page.addScriptToEvaluateOnNewDocument", {
+      source:`HTMLAudioElement.prototype.play = async function () {};`,
+    });
     await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: true });
     await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     await page.send("Page.navigate", { url: `${base}/templates` });

@@ -101,7 +101,6 @@ const faq = [
 
 export default function Home() {
   const collection = catalogItems().sort((a, b) => a.edition - b.edition);
-  const [featured] = collection;
   return (
     <main id="home" className={s.home}>
       <HomeNav />
