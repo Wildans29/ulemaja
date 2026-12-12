@@ -23,7 +23,7 @@ interface GalleryControls {
   open: (index: number, trigger: HTMLButtonElement) => void;
 }
 
-export function Gallery({ images: gallery, children }: { images: InvitationImage[]; children: (controls: GalleryControls) => ReactNode }) {
+export function Gallery({ images: gallery, fullscreen, children }: { images: InvitationImage[]; fullscreen?: boolean; children: (controls: GalleryControls) => ReactNode }) {
   const [index, select] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
   const [galleryTrigger, setGalleryTrigger] = useState<HTMLButtonElement | null>(null);
@@ -35,11 +35,12 @@ export function Gallery({ images: gallery, children }: { images: InvitationImage
   const current = index < gallery.length ? index : 0;
   return <>
     {children({ photo: gallery[current], index: current, select, open })}
-    {selectedPhoto !== null && gallery[selectedPhoto] && <GalleryLightbox gallery={gallery} selectedPhoto={selectedPhoto} setSelectedPhoto={setSelectedPhoto} galleryTrigger={galleryTrigger} />}
+    {selectedPhoto !== null && gallery[selectedPhoto] && <GalleryLightbox fullscreen={fullscreen} gallery={gallery} selectedPhoto={selectedPhoto} setSelectedPhoto={setSelectedPhoto} galleryTrigger={galleryTrigger} />}
   </>;
 }
 
-export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, galleryTrigger }: {
+export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, galleryTrigger, fullscreen }: {
+  fullscreen?: boolean;
   gallery: InvitationImage[]; selectedPhoto: number; setSelectedPhoto: React.Dispatch<React.SetStateAction<number | null>>; galleryTrigger: HTMLButtonElement | null;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -94,7 +95,7 @@ export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, gall
 
       <div
         key={selectedPhoto}
-        className="relative flex aspect-[4/5] max-h-[75vh] w-full max-w-md animate-[botanicalNumber_0.4s_ease-out] items-center justify-center overflow-hidden bg-[#E8DFD0]"
+        className={fullscreen ? "relative flex h-[calc(100dvh-9rem)] w-full items-center justify-center" : "relative flex aspect-[4/5] max-h-[75vh] w-full max-w-md animate-[botanicalNumber_0.4s_ease-out] items-center justify-center overflow-hidden bg-[#E8DFD0]"}
         onClick={(event) => event.stopPropagation()}
         onTouchStart={event => {
           const point = event.touches[0];
@@ -113,7 +114,7 @@ export function GalleryLightbox({ gallery, selectedPhoto, setSelectedPhoto, gall
         }}
       >
         <GalleryImage fill loadingLabel="Memuat gambar…"
-          sizes="(max-width: 488px) 92vw, 448px" src={gallery[selectedPhoto].src}
+          sizes={fullscreen ? "100vw" : "(max-width: 488px) 92vw, 448px"} src={gallery[selectedPhoto].src}
           alt={gallery[selectedPhoto].alt}
           className="absolute inset-0 h-full w-full object-contain"
         />

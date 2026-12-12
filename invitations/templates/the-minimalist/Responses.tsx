@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { acceptsGuests } from "../../shared/rsvp";
 import type { InvitationData } from "../../types";
 import { RSVPForm, Guestbook, useGuestbook } from "../../shared/Responses";
 
@@ -9,6 +10,8 @@ import s from "./responses.module.css";
 export function Responses({ data }: { data: InvitationData }) {
   const { entries, add } = useGuestbook(data);
   const [notice, setNotice] = useState("");
+  const notes = useRef<HTMLDivElement>(null);
+  const success = "Terima kasih. Konfirmasi Anda telah diterima.";
 
   const { visible: v } = data;
 
@@ -23,8 +26,8 @@ export function Responses({ data }: { data: InvitationData }) {
         <span>{data.metadata.subject}</span>
       </header>
 
-      <div className={`${s.layout} ${!v.rsvp || !v.guestbook ? s.single : ""}`}>
-        <div className={`${s.guestbook} ${s.intro}`}>
+      <div className={s.layout}>
+        <div className={s.intro}>
           <p className={s.eyebrow}>A LITTLE NOTE FROM YOU</p>
 
           <h2>
@@ -32,7 +35,10 @@ export function Responses({ data }: { data: InvitationData }) {
             <em>of love.</em>
           </h2>
 
-          <p className={s.description}>Kehadiran dan doa Anda adalah bagian terindah dari perayaan kami. Tinggalkan sebuah pesan yang akan selalu kami kenang.</p>
+          <p className={s.description}>
+            Kehadiran dan doa Anda adalah bagian terindah dari perayaan kami. Tinggalkan sebuah pesan yang
+            akan selalu kami kenang.
+          </p>
         </div>
 
         {/* RSVP FORM */}
@@ -50,7 +56,10 @@ export function Responses({ data }: { data: InvitationData }) {
             <RSVPForm
               config={data.rsvp}
               onEntry={add}
-              onSuccess={() => setNotice("Terima kasih. Konfirmasi Anda telah diterima.")}
+              onSuccess={() => {
+                setNotice(success);
+                notes.current?.scrollTo({ top: 0, behavior: "instant" });
+              }}
               onEdit={() => setNotice("")}
               onInvalidEntry={() => setNotice("Nama dan ucapan perlu diisi dengan teks.")}
               className={s.form}
@@ -59,7 +68,13 @@ export function Responses({ data }: { data: InvitationData }) {
                 <>
                   <label>
                     Nama lengkap
-                    <input required name="name" maxLength={data.rsvp.maxName} autoComplete="name" placeholder="Nama Anda" />
+                    <input
+                      required
+                      name="name"
+                      maxLength={data.rsvp.maxName}
+                      autoComplete="name"
+                      placeholder="Nama Anda"
+                    />
                   </label>
 
                   <label>
@@ -75,10 +90,16 @@ export function Responses({ data }: { data: InvitationData }) {
 
                   <label>
                     Ucapan & doa
-                    <textarea name="message" required rows={4} maxLength={data.rsvp.maxMessage} placeholder="Tuliskan pesan istimewa..." />
+                    <textarea
+                      name="message"
+                      required
+                      rows={4}
+                      maxLength={data.rsvp.maxMessage}
+                      placeholder="Tuliskan pesan istimewa..."
+                    />
                   </label>
 
-                  <button type="submit" className={s.submit}>
+                  <button type="submit" disabled={notice === success} className={s.submit}>
                     Kirim Konfirmasi & Ucapan
                     <span aria-hidden="true">↗</span>
                   </button>
@@ -90,26 +111,30 @@ export function Responses({ data }: { data: InvitationData }) {
               )}
             </RSVPForm>
 
-            <p className={s.demoNote}>Mode demo — konfirmasi dan ucapan tersimpan sementara selama halaman ini terbuka.</p>
+            <p className={s.demoNote}>
+              Mode demo — konfirmasi dan ucapan tersimpan sementara selama halaman ini terbuka.
+            </p>
           </div>
         )}
         {/* GUESTBOOK */}
 
         {v.guestbook && (
-          <div className={s.guestbook}>
+          <div>
             <div className={s.entriesHeader}>
               <span>THE GUEST NOTES</span>
               <span>{String(entries.length).padStart(2, "0")}</span>
             </div>
 
-            <div className={s.entries} aria-label="Ucapan tamu" aria-live="polite">
+            <div ref={notes} className={s.entries} role="region" aria-label="Ucapan tamu" aria-live="polite">
               {entries.length === 0 ? (
                 <div className={s.empty}>
                   <span className={s.quoteMark} aria-hidden="true">
                     “
                   </span>
 
-                  <p>Setiap doa adalah sebuah hadiah. Jadilah yang pertama menuliskan harapan indah untuk kami.</p>
+                  <p>
+                    Setiap doa adalah sebuah hadiah. Jadilah yang pertama menuliskan harapan indah untuk kami.
+                  </p>
 
                   <small>A PAGE WAITING TO BE WRITTEN.</small>
                 </div>
@@ -118,14 +143,18 @@ export function Responses({ data }: { data: InvitationData }) {
                   {(entry) => (
                     <article key={entry.id} className={s.entry}>
                       <div className={s.entryTop}>
-                        <span className={s.avatar}>{entry.name.trim().charAt(0).toUpperCase()}</span>
+                        <span aria-hidden="true" className={s.avatar}>
+                          {Array.from(entry.name.trim())[0]?.toUpperCase()}
+                        </span>
 
                         <div>
                           <h3>{entry.name}</h3>
 
                           <small>
                             {entry.attendance}
-                            {entry.guestCount ? ` · ${entry.guestCount} tamu` : ""}
+                            {acceptsGuests(entry.attendance) && entry.guestCount
+                              ? ` · ${entry.guestCount} tamu`
+                              : ""}
                           </small>
                         </div>
                       </div>
