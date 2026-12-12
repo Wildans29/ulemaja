@@ -1063,3 +1063,12 @@
     padding: 1.25rem;
   }
 }
+
+/* SIGNATURE EDITION — local refinements */
+.cover{background:radial-gradient(ellipse at top,#f8f7f4,#d8d5cf);}
+.coverInner{border-radius:4px 20px 20px 4px;box-shadow:inset 5px 0 12px #1717170b,0 24px 80px #17171720;}
+.cover[data-opening="true"] .coverInner{transform-origin:left center;animation:signaturePage .75s ease both;}
+@keyframes signaturePage{to{transform:perspective(1100px) rotateY(-18deg) translateX(-12px);opacity:.15;}}
+.openButton{border-radius:999px;}.hero{background-image:radial-gradient(ellipse at 80% 20%,#d8d5cf55,transparent 55%);}.heroPhoto{position:relative;}.heroPhoto img{border-radius:2px 20px 2px 2px;}.quote{background:radial-gradient(ellipse at center,#f8f7f4,#e9e7e1);}.quote blockquote{line-height:1.15;}.portrait figure{border-radius:2px 24px 2px 2px;}.clockItem b{font-size:clamp(1.5rem,6vw,5rem);}.eventRow{margin:1rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-radius:20px;background:#fff8;}.venue{border-radius:24px;}.venue a{border-radius:999px;}.galleryPhoto{border-radius:4px 18px 4px 4px;}.zoom{border-radius:50%;}.end{background:radial-gradient(ellipse at top,#333,#171717 65%);}.end h2{line-height:1.1;}
+@media(max-width:760px){.coverTitle h1{font-size:clamp(2.5rem,10vw,4rem);}.coverInner{padding:1rem;}.coverPhoto{aspect-ratio:5/4;}.eventRow{gap:.75rem;}.clockItem span{letter-spacing:0;font-size:.6rem;}}
+@media(prefers-reduced-motion:reduce){.cover[data-opening="true"] .coverInner{animation:none;}}

@@ -3,32 +3,32 @@ import { allVisible, defaultRSVP, type InvitationData } from "../../types";
 
 const gallery = [
   {
-    src: "/images/templates/the-minimalist/gallery-01.webp",
+    src: "/images/templates/the-minimalist/gallery-01.jpg",
     title: "Bersama",
     alt: "Studi ilustrasi pasangan berdampingan, Monochrome Editorial.",
   },
   {
-    src: "/images/templates/the-minimalist/gallery-02.webp",
+    src: "/images/templates/the-minimalist/gallery-02.jpg",
     title: "Potret Anisa",
     alt: "Studi ilustrasi siluet mempelai perempuan, Monochrome Editorial.",
   },
   {
-    src: "/images/templates/the-minimalist/gallery-03.webp",
+    src: "/images/templates/the-minimalist/gallery-03.jpg",
     title: "Potret Raka",
     alt: "Studi ilustrasi siluet mempelai laki-laki, Monochrome Editorial.",
   },
   {
-    src: "/images/templates/the-minimalist/gallery-04.webp",
+    src: "/images/templates/the-minimalist/gallery-04.jpg",
     title: "Ruang perayaan",
     alt: "Studi ilustrasi panorama tempat perayaan, Monochrome Editorial.",
   },
   {
-    src: "/images/templates/the-minimalist/gallery-05.webp",
+    src: "/images/templates/the-minimalist/gallery-05.jpg",
     title: "Sepasang cincin",
     alt: "Studi ilustrasi dua cincin beririsan, Monochrome Editorial.",
   },
   {
-    src: "/images/templates/the-minimalist/gallery-06.webp",
+    src: "/images/templates/the-minimalist/gallery-06.jpg",
     title: "Langkah berdua",
     alt: "Studi ilustrasi pasangan di kejauhan, Monochrome Editorial.",
   },
@@ -105,7 +105,7 @@ export const demo: InvitationData = {
   gallery,
   quote: "Pada akhirnya, kebahagiaan adalah menemukan seseorang yang membuat hal sederhana terasa istimewa.",
   closing: "Terima kasih telah menjadi bagian dari halaman terindah dalam cerita kami.",
-  music: { src: "", enabled: false, loop: true, title: "Instrumental kontemporer lembut", volumeControl: true },
+  music: { src: "/music/minimalist.mp3", enabled: true, loop: true, title: "Quiet Vows — ULEMAJA Demo", volumeControl: true },
   guestbook: {
     initialEntries: [],
   },
@@ -113,14 +113,20 @@ export const demo: InvitationData = {
   weddingGift: {
     enabled: true,
     demo: true,
-    bankTransfer: { enabled: true, accounts: [
-      { id: "groom", label: "Mempelai pria", bankName: "BRI", accountNumber: "0000000001", accountHolder: "Raka" },
-      { id: "bride", label: "Mempelai wanita", bankName: "Mandiri", accountNumber: "0000000002", accountHolder: "Anisa" },
-    ] },
-    physicalGift: { enabled: true, shippingAddresses: [
-      { id: "groom", label: "Mempelai pria", recipientName: "Raka", address: "Jl. Contoh Pria No. 00", city: "Bogor", province: "Jawa Barat" },
-      { id: "bride", label: "Mempelai wanita", recipientName: "Anisa", address: "Jl. Contoh Wanita No. 00", city: "Bogor", province: "Jawa Barat" },
-    ] },
+    bankTransfer: {
+      enabled: true,
+      accounts: [
+        { id: "groom", label: "Mempelai pria", bankName: "BRI", accountNumber: "0000000001", accountHolder: "Raka" },
+        { id: "bride", label: "Mempelai wanita", bankName: "Mandiri", accountNumber: "0000000002", accountHolder: "Anisa" },
+      ],
+    },
+    physicalGift: {
+      enabled: true,
+      shippingAddresses: [
+        { id: "groom", label: "Mempelai pria", recipientName: "Raka", address: "Jl. Contoh Pria No. 00", city: "Bogor", province: "Jawa Barat" },
+        { id: "bride", label: "Mempelai wanita", recipientName: "Anisa", address: "Jl. Contoh Wanita No. 00", city: "Bogor", province: "Jawa Barat" },
+      ],
+    },
   },
   rsvp: { ...defaultRSVP, maxGuests: 4 },
 };
