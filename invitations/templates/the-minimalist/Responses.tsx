@@ -25,15 +25,14 @@ export function Responses({ data }: { data: InvitationData }) {
 
       <div className={`${s.layout} ${!v.rsvp || !v.guestbook ? s.single : ""}`}>
         <div className={`${s.guestbook} ${s.intro}`}>
-            <p className={s.eyebrow}>A LITTLE NOTE FROM YOU</p>
+          <p className={s.eyebrow}>A LITTLE NOTE FROM YOU</p>
 
-            <h2>
-              Words
-              <em>of love.</em>
-            </h2>
+          <h2>
+            Words
+            <em>of love.</em>
+          </h2>
 
-            <p className={s.description}>Kehadiran dan doa Anda adalah bagian terindah dari perayaan kami. Tinggalkan sebuah pesan yang akan selalu kami kenang.</p>
-
+          <p className={s.description}>Kehadiran dan doa Anda adalah bagian terindah dari perayaan kami. Tinggalkan sebuah pesan yang akan selalu kami kenang.</p>
         </div>
 
         {/* RSVP FORM */}
@@ -139,7 +138,6 @@ export function Responses({ data }: { data: InvitationData }) {
             </div>
           </div>
         )}
-
       </div>
 
       {/* EDITORIAL FOOTNOTE */}

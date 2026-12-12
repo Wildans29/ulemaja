@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { dateLabel, type InvitationData } from "../../types";
 import { InvitationCover } from "../../shared/InvitationCover";
-import { InvitationNavigation, useInvitationNavigation } from "../../shared/InvitationNavigation";
+import { Navigation } from "./Navigation";
+import { Monogram } from "./Signature";
 import { Countdown } from "../../shared/Countdown";
 import { EventDetails, VenueMap } from "../../shared/EventDetails";
 import { Gallery, GalleryImage } from "../../shared/Gallery";
-import { MusicPlayer } from "../../shared/MusicPlayer";
-import { GuestGuide, LoveStory } from "../../shared/GuestExperience";
+import { Music, type MusicHandle } from "./Music";
+import { GuestGuide } from "./GuestGuide";
+import { LoveStory } from "./LoveStory";
 import { experienceLinks } from "../../shared/experience";
 import { ScrollReveal } from "../../shared/ScrollReveal";
 import { WeddingGift } from "./WeddingGift";
@@ -26,7 +28,11 @@ export default function Template({ data, number }: { data: InvitationData; numbe
   const opened = didOpen || !v.cover;
 
   const root = useRef<HTMLElement>(null);
-  const { activeSection } = useInvitationNavigation(opened, root);
+  const musicRef = useRef<MusicHandle>(null);
+
+  useEffect(() => {
+    if (opened) (root.current?.querySelector<HTMLElement>("h1") ?? root.current)?.focus({preventScroll:true});
+  }, [opened]);
 
   const [story, guide] = experienceLinks(data);
 
@@ -69,9 +75,12 @@ export default function Template({ data, number }: { data: InvitationData; numbe
   ].filter((link) => link.show);
 
   return (
-    <main ref={root} className={s.root} style={tokens} tabIndex={-1}>
+    <main ref={root} className={s.root} style={tokens} tabIndex={-1} onClickCapture={(event) => {
+      if (!opened && event.target instanceof Element && event.target.closest("button[data-open-invitation]")) void musicRef.current?.play();
+    }}>
+      {v.music && <Music ref={musicRef} music={data.music} opened={opened} />}
       {!opened ? (
-        <InvitationCover className={s.cover} onOpen={() => setOpen(true)}>
+        <InvitationCover className={s.cover} onOpen={() => setOpen(true)} doors>
           <div className={s.coverInner}>
             <header className={s.masthead}>
               <span>THE WEDDING EDITION</span>
@@ -80,6 +89,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
 
             <div className={s.coverTitle}>
               <small>AN INTIMATE CELEBRATION</small>
+              <Monogram data={data} />
 
               <h1>{m.subject}</h1>
 
@@ -123,13 +133,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
           {/* FLOATING NAVIGATION */}
 
           {v.navigation && links.length > 0 && (
-            <InvitationNavigation className={s.nav}>
-              {links.map((link) => (
-                <a key={link.id} href={`#${link.id}`} aria-current={activeSection === link.id ? "location" : undefined}>
-                  {link.label}
-                </a>
-              ))}
-            </InvitationNavigation>
+            <Navigation links={links} root={root} />
           )}
 
           {/* EDITORIAL HERO */}
@@ -313,7 +317,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
 
           {/* EDITORIAL GALLERY */}
 
-          {v.gallery && (
+          {v.gallery && data.gallery.length > 0 && (
             <Gallery images={data.gallery}>
               {({ open }) => (
                 <section id="galeri" className={s.album}>
@@ -374,7 +378,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
 
                   <p>{data.closing}</p>
 
-                  <span className={s.endMonogram}>{monogram}</span>
+                  <Monogram data={data} />
                 </>
               )}
 
@@ -391,7 +395,7 @@ export default function Template({ data, number }: { data: InvitationData; numbe
             </InvitationFooter>
           )}
 
-          {v.music && <MusicPlayer music={data.music} />}
+
         </>
       )}
     </main>
