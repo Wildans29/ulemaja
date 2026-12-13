@@ -1,0 +1,180 @@
+.nav,
+.music,
+.extra,
+.musicPanel,
+.music span:not(:empty) {
+  color: var(--java-ivory);
+  border: 1px solid var(--java-gold);
+  box-shadow:
+    0 7px 24px #17110e42,
+    inset 0 0 0 3px #17110e66;
+  background: var(--teak-grain);
+  font:
+    400 0.9rem/1.4 Arial,
+    sans-serif;
+}
+.nav,
+.music {
+  position: fixed;
+  bottom: calc(0.7rem + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+.nav[data-invitation-nav] {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(36rem, calc(100% - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  padding: 6px;
+  border-radius: 23px;
+}
+.items {
+  display: flex;
+  gap: 1px;
+}
+.nav :is(a, button) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 0;
+  font-size: clamp(0.575rem, 2.65vw, 0.75rem);
+  border-radius: 16px;
+  letter-spacing: -0.015em;
+}
+.nav svg {
+  width: 21px;
+  height: 21px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav :is(a, button):is([aria-current], [aria-expanded="true"]) {
+  background: linear-gradient(125deg, var(--java-pale-gold), var(--java-champagne));
+  color: var(--java-ebony);
+  text-decoration: none;
+}
+.nav :is(a, button):focus-visible,
+.music :is(button, input, summary):focus-visible {
+  outline-color: var(--java-pale-gold);
+  outline-offset: 0;
+}
+.track {
+  margin: 5px 10px 2px;
+  background: #f0dfb536;
+  height: 2px;
+  border-radius: 1rem;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--java-champagne);
+}
+.extra:not([hidden]) {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: min(12rem, 62vw);
+  padding: 0.5rem;
+  border-radius: 1.25rem;
+  max-height: 55dvh;
+  overflow: auto;
+}
+.extra a {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+}
+.music {
+  right: max(0.8rem, env(safe-area-inset-right));
+  border-radius: 3rem;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+@media (max-width: 810px) {
+  .music {
+    bottom: calc(5.625rem + env(safe-area-inset-bottom));
+  }
+}
+.musicToggle,
+.musicSettings summary {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  list-style: none;
+}
+.musicSettings summary::-webkit-details-marker {
+  display: none;
+}
+.musicToggle {
+  position: relative;
+}
+.musicToggle svg {
+  position: relative;
+  fill: var(--java-ebony);
+}
+.disc {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--java-gold);
+  background:
+    radial-gradient(
+      circle,
+      #f0dfb5 0 32%,
+      #91642d 35%,
+      transparent 39% 60%,
+      #60401d 63%,
+      #e2c995 67%,
+      #563b29 70%
+    ),
+    repeating-conic-gradient(#b89450 0deg, #563b29 13deg, #f0dfb5 18deg, #b89450 30deg);
+}
+.musicPanel,
+.music span:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: min(15rem, 82vw);
+  padding: 1rem;
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
+}
+.musicPanel input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--java-champagne);
+}
+.musicPanel small {
+  letter-spacing: 0.05em;
+}
+.music span:empty,
+.musicSettings[open] + span:not(:empty) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disc {
+    animation: spin 10s linear infinite paused;
+  }
+  .spinning {
+    animation-play-state: running;
+  }
+  .nav :is(a, button) {
+    transition:
+      color 0.25s,
+      background 0.25s;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

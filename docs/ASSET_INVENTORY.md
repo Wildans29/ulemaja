@@ -30,6 +30,8 @@ Saat serah terima catat pencipta, sumber, tanggal, wilayah, masa berlaku, hak pu
 
 ## the-javanese
 
+Signature Edition memakai [ilustrasi dan delapan komposisi cat air](../invitations/templates/the-javanese/ASSET_REQUIREMENTS.md). Tabel berikut adalah arsip Heritage.
+
 | Berkas | Adegan | Usulan alt foto final |
 |---|---|---|
 | `gallery-01.webp` | Pasangan | Pasangan berdampingan di pelataran. |
@@ -74,13 +76,13 @@ Saat serah terima catat pencipta, sumber, tanggal, wilayah, masa berlaku, hak pu
 
 ## Musik
 
-Semua rekaman **belum tersedia**, `src` kosong dan player nonaktif. Sumber yang disetujui kelak adalah `/music/<slug>.mp3` (berkas di `public/music/`).
+Rekaman demo lokal berada di `public/music/`. Ketersediaan berkas tidak menyatakan persetujuan publikasi komersial.
 
 | Slug | Arahan komposisi |
 |---|---|
 | `the-eternal` | Piano akustik romantis |
-| `the-minimalist` | Instrumental kontemporer lembut |
-| `the-javanese` | Gamelan instrumental lembut |
+| `the-minimalist` | Instrumental kontemporer lembut (`minimalist.mp3`) |
+| `the-javanese` | Serambi — Javanese Instrumental (`javanese.mp3`) |
 | `the-royale` | Instrumental orkestra elegan |
 | `the-romance` | Piano dan dawai romantis |
 | `the-cinematic` | Instrumental sinematik ambient |

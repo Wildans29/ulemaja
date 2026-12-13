@@ -6,6 +6,7 @@ export interface InvitationImage {
 }
 
 export interface Person {
+  childLabel?: string;
   instagram?: string; // Handle, with or without @
   name: string;
   shortName: string;
@@ -15,6 +16,9 @@ export interface Person {
 }
 
 export interface Schedule {
+  start?: string;
+  end?: string;
+  venue?: InvitationData["venue"];
   title: string;
   time: string;
   caption?: string;

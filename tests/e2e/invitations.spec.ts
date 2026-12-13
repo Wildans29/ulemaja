@@ -141,7 +141,7 @@ for (const item of products.filter(item=>item.edition<=6)) {
     }
     await open.click();
     const gallery = page.locator("section:is(#galeri,#gallery) button");
-    await expect(gallery).toHaveCount(6);
+    await expect(gallery).toHaveCount(item.slug==="the-javanese" ? 8 : 6);
     for (const width of widths) {
       await page.setViewportSize({width,height:width===320 ? 480 : 844});
       await fits(page);
@@ -162,15 +162,15 @@ for (const item of products.filter(item=>item.edition<=6)) {
     await stress.evaluateAll((nodes,values)=>nodes.forEach((node,i)=>{node.textContent=values[i];}),original);
     await page.setViewportSize({width:1920,height:844});
     const guide = page.locator("#panduan");
-    const minimalist = item.slug === "the-minimalist";
-    if (minimalist) {
+    const hasDock = ["the-minimalist","the-javanese"].includes(item.slug);
+    if (hasDock) {
       await expect(menu).toHaveAttribute("aria-expanded","false");
       await menu.click();
     }
     await page.locator("nav a[href='#panduan']:visible").first().click();
     await expect(page).toHaveURL(/#panduan$/);
     await expect(guide).toBeFocused();
-    await expect(minimalist ? menu : page.locator("nav a[href='#panduan']:visible").first()).toHaveAttribute("aria-current","location");
+    await expect(hasDock ? menu : page.locator("nav a[href='#panduan']:visible").first()).toHaveAttribute("aria-current","location");
     const share = guide.getByRole("link",{name:/WhatsApp/});
     expect(new URL((await share.getAttribute("href"))!).searchParams.get("text")).toMatch(new RegExp(`${item.demoRoute}$`));
     await guide.getByLabel("Jenis tautan").selectOption("personal");
@@ -190,12 +190,12 @@ for (const item of products.filter(item=>item.edition<=6)) {
     await page.locator("[name=message]").fill("Salam dari keluarga fiktif.");
     await page.locator("form button").last().click();
     await expect(page.locator("article").filter({hasText:"Tamu QA"}).first()).toContainText("Salam dari keluarga fiktif.");
-    if (!minimalist) await page.getByText("Transfer Bank",{exact:true}).click();
-    await page.getByRole("button",{name:minimalist?"Salin Rekening":"Salin Nomor Rekening"}).first().click();
-    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(minimalist?"0000000001":"0000DEMO01");
+    if (!hasDock) await page.getByText("Transfer Bank",{exact:true}).click();
+    await page.getByRole("button",{name:hasDock?"Salin Rekening":"Salin Nomor Rekening"}).first().click();
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(hasDock?"0000000001":"0000DEMO01");
     await gallery.first().click();
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("dialog")).toContainText("2 / 6");
+    await expect(page.getByRole("dialog")).toContainText(item.slug==="the-javanese"?"2 / 8":"2 / 6");
     await page.keyboard.press("Escape");
     await expect(gallery.first()).toBeFocused();
     await expect(page.locator("iframe[loading=lazy]")).toHaveAttribute("referrerpolicy","no-referrer");
