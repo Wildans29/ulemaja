@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { BankGiftAccount, InvitationData, PhysicalGiftAddress } from "../types";
 import { CopyButton } from "./CopyButton";
 import { giftMethods, mailingLabel } from "./gift";
@@ -24,9 +25,23 @@ function PhysicalGiftCard({ address }: { address: PhysicalGiftAddress }) {
   </article>;
 }
 
-export function WeddingGift({ data }: { data: InvitationData }) {
+type GiftProps = {
+  data: InvitationData;
+  className?: string;
+  children?: (
+    gift: NonNullable<InvitationData["weddingGift"]>,
+    methods: NonNullable<ReturnType<typeof giftMethods>>,
+  ) => ReactNode;
+};
+
+export function WeddingGift({ data, className, children }: GiftProps) {
   const methods = giftMethods(data);
   if (!methods || !data.weddingGift) return null;
+  if (children) {
+    return <section id="hadiah" aria-labelledby="gift-heading" className={className}>
+      {children(data.weddingGift, methods)}
+    </section>;
+  }
   const { accounts, address } = methods;
   const bankCards = <div className={styles.cards}>{accounts.map(account => <BankGiftCard key={account.id} account={account}/>)}</div>;
   return <section id="hadiah" aria-labelledby="gift-heading" className={styles.section}>

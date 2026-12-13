@@ -17,28 +17,30 @@ export function LoveStory({data}: {data: InvitationData}) {
       </li>)}</ol></section>;
 }
 
-export function SaveTheDate({data}: {data: InvitationData}) {
+export function SaveTheDate({data,compact=false,label="SAVE THE DATE",uid}: {data: InvitationData;compact?:boolean;label?:string;uid?:string}) {
   const event = calendarEvent(data);
   if (!event) return null;
   function download() {
     if (!event) return;
-    const file = new Blob([calendarFile(event,data.templateId,new Date())],{type:"text/calendar;charset=utf-8"});
+    const file = new Blob([calendarFile(event,uid ?? data.templateId,new Date())],{type:"text/calendar;charset=utf-8"});
     const url = URL.createObjectURL(file);
     const a = document.createElement("a");
     a.href = url; a.download = `${data.templateId}.ics`; a.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
   }
   const formatter = new Intl.DateTimeFormat("id-ID",{timeZone:data.timeZone, dateStyle:"long", timeStyle:"short"});
-  return <article><small>SAVE THE DATE</small><h3>{event.title}</h3>
+  const actions = <div className={s.actions}><a href={googleCalendar(event,data.timeZone)} target="_blank" rel="noreferrer">Google Calendar ↗</a>
+    <button type="button" onClick={download}>Unduh kalender (.ics)</button></div>;
+  if (compact) return actions;
+  return <article><small>{label}</small><h3>{event.title}</h3>
     <p>{formatter.formatRange(event.start,event.end)} · {data.timeZone}</p><p>{event.location}</p><p>{event.description}</p>
-    <div className={s.actions}><a href={googleCalendar(event,data.timeZone)} target="_blank" rel="noreferrer">Google Calendar ↗</a>
-    <button type="button" onClick={download}>Unduh kalender (.ics)</button></div></article>;
+    {actions}</article>;
 }
 
-export function DressCode({data}: {data: InvitationData}) {
+export function DressCode({data,label="DRESS CODE"}: {data: InvitationData;label?:string}) {
   const config = data.dressCode;
   if (!config?.enabled) return null;
-  return <article><small>DRESS CODE</small><h3>{config.title}</h3><p>{config.instructions}</p><ul className={s.palette}>
+  return <article><small>{label}</small><h3>{config.title}</h3><p>{config.instructions}</p><ul className={s.palette}>
     {config.palette.map(color=><li key={color.name}><i style={{backgroundColor:color.color}}/>{color.name}</li>)}</ul>
     {config.references?.map(image=><Image key={image.src} src={image.src} alt={image.alt} width={200} height={250}/>)}</article>;
 }

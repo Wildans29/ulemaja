@@ -30,6 +30,8 @@ Saat ini 36 slot memakai **ilustrasi lokal**, bukan foto. Untuk setiap gambar, g
 
 ## the-javanese
 
+Signature Edition memakai delapan komposisi cat air dari tiga ilustrasi sumber. Lihat [inventaris dan brief V2.0](../invitations/templates/the-javanese/ASSET_REQUIREMENTS.md). Enam prompt berikut adalah arsip Heritage.
+
 **Identitas, wardrobe, lokasi, cahaya, grading, dan gaya untuk keenam prompt:** Bagas berkulit sawo matang memakai blangkon dan beskap hitam; Laras berkulit sawo matang memakai kebaya beludru, sanggul, paes gaya Surakarta dan rangkaian melati. Pendopo Jawa Tengah, cahaya hangat lembut, gradasi soga dan emas antik, potret budaya editorial. Hindari mencampur busana daerah lain; minta tinjauan budaya sebelum terbit.
 
 - `gallery-01.webp` ? Pasangan berdampingan di pelataran, portrait 50 mm. Gunakan identitas seri, rasio dan negative prompt di atas.

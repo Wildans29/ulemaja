@@ -88,7 +88,7 @@ export const templates = [
     "Undangan pernikahan bergaya luxury editorial dengan fotografi monokrom, tipografi elegan, dan komposisi artistik yang terinspirasi majalah premium.",
     () => import("./templates/the-minimalist/Template"),
   ),
-  define(7, javanese, 129000, "#38271E", "HERITAGE · 03", "Undangan pernikahan bernuansa pendopo Jawa, dengan pintu kayu, garis gunungan, dan sulur emas di atas kertas gading.", () => import("./templates/the-javanese/Template"), 3),
+  define(7, javanese, 129000, "#38271E", "PUSPA KADATON · 03", "A Living Javanese Heritage — Dari taman teratai menuju pendopo Surakarta, lukisan cat air dan alunan Serambi mengiringi setiap lembar undangan.", () => import("./templates/the-javanese/Template"), 3),
   define(8, royale, null, "#682A3C", "EDITION 04", "Undangan istana dengan monogram, bingkai lengkung, dan garis emas pada burgundy.", loadFolio, 4),
   define(9, romance, null, "#EED3CD", "EDITION 05", "Surat dari taman bunga: kelopak cat air, blush lembut, dan album berbingkai melengkung.", loadFolio, 5),
   define(10, cinematic, null, "#292C31", "EDITION 06", "Sebuah kisah pernikahan dalam bingkai lebar, lanskap dramatis, dan babak-babak pendek.", loadFolio, 6),

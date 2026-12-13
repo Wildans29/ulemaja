@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <defs>
+    <linearGradient id="petal" x2="0" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#e2c995"/></linearGradient>
+    <path id="bud" d="M0 0C-8-4-11-17-1-22Q13-18 0 0Z" fill="url(#petal)" stroke="#a17b3c"/>
+  </defs>
+  <use href="#bud"/><use href="#bud" transform="rotate(72)"/><use href="#bud" transform="rotate(144)"/>
+  <use href="#bud" transform="rotate(216)"/><use href="#bud" transform="rotate(288)"/>
+  <circle r="5" fill="#a17b3c"/><circle r="2.5" fill="#f0dfb5"/>
+</svg>
