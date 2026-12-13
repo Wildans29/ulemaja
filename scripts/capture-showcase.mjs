@@ -102,7 +102,7 @@ async function capture(page, base, slug) {
   const pathname = `/demo/${slug}`;
   await page.send("Page.navigate", { url: base + pathname });
   await page.wait(`location.pathname === ${JSON.stringify(pathname)} && document.readyState === "complete" && document.querySelector('[data-showcase="cover"]')?.getBoundingClientRect().height > 0`);
-  if (slug === "the-minimalist" || slug === "the-javanese") {
+  if (["the-minimalist", "the-javanese", "the-enchanted"].includes(slug)) {
     await page.evaluate(`(() => {
       const style = document.createElement("style");
       style.textContent = "[data-music], [data-invitation-nav], nextjs-portal {display:none!important}";

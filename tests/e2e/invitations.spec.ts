@@ -27,7 +27,7 @@ test("catalog journey, search and filters", async ({page})=>{
   await page.getByLabel("Urutkan atau filter desain").selectOption("Gratis");
   await expect(page.getByText("Desain tidak ditemukan.")).toBeVisible();
   await page.getByRole("button",{name:"Reset pencarian"}).click();
-  await expect(page.getByText("Menampilkan 10 desain")).toBeVisible();
+  await expect(page.getByText("Menampilkan 11 desain")).toBeVisible();
 });
 
 test("public landing pages fit the responsive matrix",async({page})=>{
@@ -40,9 +40,9 @@ test("public landing pages fit the responsive matrix",async({page})=>{
   }
 });
 
-test("ten live products, alias, canonical metadata and genuine 404s",async({page,request})=>{
+test("eleven live products, alias, canonical metadata and genuine 404s",async({page,request})=>{
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(12);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(13);
   expect(sitemap).not.toContain("/demo/");
   expect(await (await request.get("/robots.txt")).text()).toContain("/sitemap.xml");
   expect((await request.get("/favicon.ico")).ok()).toBe(true);

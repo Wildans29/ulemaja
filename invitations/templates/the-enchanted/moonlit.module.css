@@ -1,0 +1,243 @@
+.canvas {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  background: #eee4d2;
+}
+.paint {
+  --painting: url("/images/templates/the-enchanted/backgrounds/moonrise.webp");
+  --mx: 78%;
+  --my: 5.5%;
+  --water: 74%;
+  --reflection: 62%;
+  position: absolute;
+  inset: -1%;
+}
+@container (aspect-ratio > 0.57) {
+  .paint {
+    --painting: url("/images/templates/the-enchanted/backgrounds/cover.webp");
+    --my: 7.4%;
+    --water: 71%;
+  }
+}
+@container (aspect-ratio > 0.84) {
+  .paint {
+    --painting: url("/images/templates/the-enchanted/backgrounds/panorama.webp");
+    --mx: 85%;
+    --reflection: 54%;
+  }
+}
+@container (aspect-ratio > 1.29) {
+  .paint {
+    --painting: url("/images/templates/the-enchanted/backgrounds/vista.webp");
+    --mx: 92%;
+  }
+}
+.paint i {
+  position: absolute;
+  inset: 0;
+}
+.sky,
+.peaks,
+.pines,
+.west,
+.east {
+  background: var(--painting) center/100% 100% no-repeat;
+  transition: translate 1.6s ease-out;
+}
+.beam {
+  background:
+    radial-gradient(circle at var(--mx) var(--my), #fffdf3 0%, #ffe4a984 5%, transparent 17%),
+    conic-gradient(
+      from 190deg at var(--mx) var(--my),
+      transparent,
+      #fff7db66 13deg,
+      transparent 17deg,
+      #fff8db66 25deg,
+      transparent 30deg
+    );
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+.peaks {
+  mask-image: linear-gradient(transparent 28%, black 39%, black 51%, transparent 58%);
+  translate: calc(var(--drift, 0) * 3px);
+}
+.pines {
+  mask-image: linear-gradient(transparent 45%, black 52%, black 74%, transparent 82%);
+  translate: calc(var(--drift, 0) * 7px);
+}
+.west,
+.east {
+  mask-image: linear-gradient(transparent 73%, black 80%);
+  translate: calc(var(--drift, 0) * 12px);
+}
+.west {
+  clip-path: inset(0 50% 0 0);
+}
+.east {
+  clip-path: inset(0 0 0 50%);
+}
+.paint :is(.fog, .cloud) {
+  inset: 39% -35% 25%;
+  background: url("/images/templates/the-enchanted/ornaments/mist.webp") center/100% 100% no-repeat;
+  opacity: 0.44;
+  animation: veil 31s ease-in-out infinite alternate;
+}
+.paint .fog {
+  inset: 56% -30% 24%;
+  opacity: 0.26;
+  animation: veil 45s ease-in-out infinite alternate-reverse;
+}
+.paint .shimmer {
+  inset: var(--water) 0 0;
+  background: repeating-linear-gradient(177deg, #fff7ccaa 0 1px, transparent 2px 6px);
+  mask-image: radial-gradient(ellipse 10% 43% at var(--reflection) 8%, black, transparent);
+  animation: glitter 4s infinite alternate;
+}
+.flock {
+  position: absolute;
+  width: 10%;
+  left: 0;
+  top: 29%;
+  color: #173f45;
+  animation: fly 27s linear infinite;
+}
+.paint b {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff7d9;
+  box-shadow:
+    0 0 4px 2px #fbd282,
+    0 0 12px 4px #ffe6ac;
+  animation: sparks 9s ease-in-out infinite;
+}
+@keyframes sparks {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0;
+    transform: translate(14px, -40px);
+  }
+}
+@keyframes veil {
+  from {
+    transform: translateX(-15%);
+  }
+  to {
+    transform: translateX(15%);
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.24;
+  }
+  to {
+    opacity: 0.64;
+  }
+}
+@keyframes glitter {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.68;
+    transform: translateY(4px) scaleX(1.09);
+  }
+}
+@keyframes fly {
+  0%,
+  38%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  30% {
+    opacity: 0.6;
+  }
+  0% {
+    transform: translate(-110%, 0) scale(0.5);
+  }
+  38%,
+  100% {
+    transform: translate(1060%, -13cqh) scale(0.8);
+  }
+}
+[data-opening="true"] .paint {
+  animation: enter 1.8s 1.1s both;
+}
+[data-opening="true"] .west {
+  animation: part 1.5s 0.4s both;
+}
+[data-opening="true"] .east {
+  animation: part 1.5s 0.4s both;
+  --out: 42%;
+}
+[data-opening="true"] .pines {
+  animation: into 1.4s 1.2s both;
+}
+[data-opening="true"] .beam {
+  animation: light 1.2s 0.4s both;
+}
+[data-opening="true"] :is(.fog, .cloud) {
+  animation: part 1.2s 0.4s both;
+}
+[data-opening="true"] .flock {
+  animation: fly 4.5s 1.1s both;
+}
+@keyframes light {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes enter {
+  to {
+    transform: scale(1.28);
+  }
+}
+@keyframes part {
+  to {
+    transform: translateX(var(--out, -42%));
+    opacity: 0;
+  }
+}
+@keyframes into {
+  to {
+    transform: scale(1.13) translateY(4%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    [aria-hidden="true"]:not([data-showcase]) > div > .canvas .paint {
+      animation: approach linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes approach {
+  to {
+    transform: scale(1.055);
+  }
+}
+.canvas[data-paused] * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvas * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .flock,
+  .paint b {
+    display: none;
+  }
+}

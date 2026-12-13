@@ -1,0 +1,625 @@
+.cover,
+.backdrop {
+  background: var(--ivory);
+  min-height: 100svh;
+  color: var(--evergreen);
+}
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.backdrop {
+  display: none;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.stage:after {
+  content: "";
+  flex: 1;
+  min-height: 38svh;
+}
+.copy {
+  width: min(84%, 44rem);
+  margin-inline: auto;
+  padding-top: max(13.5svh, env(safe-area-inset-top));
+  text-align: center;
+  text-shadow:
+    0 0 14px #fffdf5,
+    0 1px 5px #fffdf7;
+}
+.copy .title {
+  font: 400 clamp(3rem, min(17vw, 8.2svh), 7rem) / 1.02 var(--script);
+  margin: 0.19em auto 0.05em;
+  padding-inline: 5%;
+  color: var(--midnight);
+}
+.title span {
+  display: flex;
+  justify-content: center;
+  gap: 0.65em;
+  align-items: center;
+  font: italic 400 0.47em/.86 var(--head);
+  color: #926a36;
+  margin: 0.04em auto 0.19em;
+}
+.title span:before,
+.title span:after {
+  content: "";
+  width: 1.6em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.title span:after {
+  scale: -1 1;
+}
+.copy > svg {
+  margin: 0.65svh auto;
+  width: min(42%, 9rem);
+}
+.copy time {
+  font: 600 clamp(1rem, 2.33svh, 1.45rem) / 1.4 var(--head);
+  letter-spacing: 0.035em;
+}
+.recipient {
+  margin: 2.25svh auto 0;
+  line-height: 1.2;
+}
+.recipient p {
+  font:
+    italic clamp(0.86rem, 1.8svh, 1.1rem) Georgia,
+    serif;
+}
+.recipient strong {
+  display: block;
+  font: 600 clamp(1.4rem, 3.25svh, 2.15rem) / 1.15 var(--head);
+  margin: 0.38svh auto 2.1svh;
+}
+.recipient button {
+  min-width: min(100%, 13.25rem);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 6px 19px #142f3838,
+    inset 0 0 0 3px #173f45,
+    inset 0 0 0 4px #dcc49b7a;
+}
+.recipient button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -120%;
+  background: linear-gradient(110deg, transparent 20%, #fff7cf40, transparent 80%);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center 30%, #fffdf5b3 10%, transparent 67%),
+    linear-gradient(#afc9c85e, transparent 24% 46%, #a5c2c788 65%, #173f45), var(--grain);
+}
+.moon {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 4.35svh;
+  width: clamp(2.45rem, 6.85svh, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffef8, #fff8deac 52%, #dabb85a3), var(--grain);
+  border: 1px solid #dec899;
+  box-shadow:
+    0 0 0 5px #fff9e588,
+    0 0 0 6px #cfb57db0,
+    0 0 26px 13px #fffdf5,
+    0 0 70px 25px #fff4c8;
+}
+.moon:before,
+.moon:after {
+  content: "";
+  position: absolute;
+  inset: -26% -80%;
+  background: #bb944e;
+  clip-path: polygon(50% 0, 57% 41%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 41%);
+  width: 20%;
+  height: 25%;
+  top: 40%;
+}
+.moon:after {
+  left: auto;
+}
+.rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 140deg at 50% 8%,
+    transparent 0 7deg,
+    #fff8e766 10deg,
+    transparent 13deg 16deg
+  );
+  opacity: 0.44;
+}
+.land {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  height: 54svh;
+  width: max(100%, 99svh);
+}
+.land > div {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 58%;
+}
+.land .distant {
+  background-image: url("/images/templates/the-enchanted/backgrounds/distant.webp");
+  opacity: 0.64;
+}
+.land .near {
+  background-image: url("/images/templates/the-enchanted/backgrounds/near.webp");
+  top: 9%;
+  opacity: 0.8;
+}
+.land .lake {
+  background-image: url("/images/templates/the-enchanted/backgrounds/forest.webp");
+  top: 11%;
+}
+.land .shore {
+  background-image: url("/images/templates/the-enchanted/backgrounds/shore.webp");
+  top: 10%;
+}
+.land :is(.mist, .haze) {
+  background-image: url("/images/templates/the-enchanted/ornaments/mist.webp");
+  top: 24%;
+  height: 27%;
+  width: 118%;
+  left: -9%;
+  opacity: 0.86;
+}
+.land .haze {
+  top: 44%;
+  height: 24%;
+  opacity: 0.7;
+}
+.land .reflection {
+  top: 60%;
+  background: radial-gradient(ellipse at center top, #fffad598, transparent 54%);
+  width: 26%;
+  left: 37%;
+}
+.stag {
+  position: absolute;
+  height: min(24svh, 46vw);
+  aspect-ratio: 300/410;
+  bottom: 6%;
+  right: 11%;
+  background: url("/images/templates/the-enchanted/ornaments/deer.svg") center/contain no-repeat;
+}
+.branch {
+  position: absolute;
+  bottom: -2%;
+  width: min(49%, 39svh);
+  aspect-ratio: 740/900;
+}
+.branch i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/images/templates/the-enchanted/ornaments/magnolia.webp") center/contain no-repeat;
+  transform-origin: left bottom;
+}
+.left {
+  left: -5%;
+}
+.right {
+  right: -8%;
+  scale: -1 1;
+  width: min(39%, 29svh);
+}
+.topLeft,
+.topRight {
+  top: -4%;
+  bottom: auto;
+  left: -4%;
+  scale: 1 -1;
+  width: min(32%, 27svh);
+}
+.topRight {
+  left: auto;
+  right: -4%;
+  scale: -1 -1;
+  width: min(28%, 24svh);
+}
+.topLeft i,
+.topRight i {
+  background-image: url("/images/templates/the-enchanted/ornaments/sprig.webp");
+}
+.scene .birds {
+  position: absolute;
+  top: 40%;
+  right: 5%;
+  width: min(16%, 6rem);
+  color: #355559;
+}
+.flight {
+  position: absolute;
+  top: 35%;
+  left: 8%;
+  width: clamp(1.65rem, 6%, 3.1rem);
+  aspect-ratio: 1;
+  rotate: -26deg;
+  pointer-events: none;
+}
+.flight i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/images/templates/the-enchanted/ornaments/butterfly.svg") center/contain no-repeat;
+}
+.fireflies {
+  position: absolute;
+  inset: 0;
+}
+.fireflies i {
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  border-radius: 50%;
+  background: #fff7d2;
+  box-shadow:
+    0 0 6px 2px #ffcd73,
+    0 0 14px 5px #ffcd7350;
+  opacity: 0.67;
+}
+.fireflies i:nth-child(even) {
+  width: 2px;
+  height: 2px;
+}
+.night {
+  background: radial-gradient(ellipse at top, #356067 0%, #102c38 57%);
+}
+.night .land {
+  opacity: 0.43;
+}
+.night .moon {
+  width: 4rem;
+  top: 6rem;
+  left: 78%;
+  opacity: 0.65;
+}
+.night .rays {
+  opacity: 0.1;
+}
+.night :is(.topRight, .topLeft, .stag, .birds, .flight) {
+  display: none;
+}
+.night .branch {
+  opacity: 0.8;
+}
+@media (max-width: 767px) {
+  .fireflies i:nth-child(n + 15) {
+    display: none;
+  }
+}
+@media (min-width: 960px) {
+  .backdrop {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .backdrop .stage {
+    height: 100%;
+  }
+  .backdrop .copy {
+    padding-top: 16svh;
+    width: 82%;
+  }
+  .backdrop .title {
+    font-size: min(8.6svh, 6.5vw);
+  }
+  .backdrop .land {
+    height: 59svh;
+  }
+  .cover .land {
+    height: 64svh;
+  }
+  .cover .stag {
+    right: 18%;
+    height: 30svh;
+  }
+  .cover .branch {
+    width: min(39vw, 48svh);
+  }
+  .cover .right {
+    width: min(34vw, 39svh);
+  }
+  .cover .copy {
+    background: radial-gradient(ellipse at 50% 74%, #fffaf2a8, transparent 63%);
+  }
+  .cover .flight {
+    left: 29%;
+  }
+  .cover .birds {
+    right: 26%;
+    top: 30%;
+  }
+}
+@media (max-height: 680px) {
+  .copy {
+    padding-top: max(12svh, env(safe-area-inset-top));
+  }
+  .copy .title {
+    font-size: clamp(2.4rem, 7.8svh, 3.1rem);
+  }
+  .recipient {
+    margin-top: 1.25svh;
+  }
+  .recipient strong {
+    margin-bottom: 1.4svh;
+    font-size: 1.25rem;
+  }
+  .moon {
+    top: 3svh;
+  }
+  .copy > svg {
+    margin: 0.1svh auto;
+    width: 6rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: appear 0.85s ease both;
+  }
+  .moon {
+    animation: glimmer 6s ease-in-out infinite alternate;
+  }
+  .branch i {
+    animation: breathe 9s ease-in-out infinite alternate;
+  }
+  .right i,
+  .topLeft i {
+    animation-delay: -5s;
+  }
+  .mist {
+    animation: drift 28s ease-in-out infinite alternate;
+  }
+  .haze {
+    animation: drift 39s ease-in-out infinite alternate-reverse;
+  }
+  .reflection {
+    animation: glimmer 4s ease-in-out infinite alternate;
+  }
+  .scene .birds {
+    animation: migrate 33s linear infinite;
+  }
+  .fireflies i {
+    animation: flicker ease-in-out infinite alternate;
+  }
+  .flight {
+    animation: float 16s ease-in-out infinite;
+  }
+  .flight i {
+    animation: flap 0.45s ease-in-out infinite alternate;
+  }
+  .scene[data-paused] * {
+    animation-play-state: paused;
+  }
+  .recipient button:after {
+    animation: shine 6s ease infinite;
+  }
+  .cover[data-opening="true"] {
+    animation: vanish 0.72s 2.03s ease-in-out forwards;
+  }
+  .cover[data-opening="true"] .recipient {
+    animation: vanish 0.38s ease-out forwards;
+  }
+  .cover[data-opening="true"] .copy {
+    animation: vanish 0.66s 0.46s ease-in forwards;
+  }
+  .cover[data-opening="true"] .branch {
+    animation: part 1.15s 0.38s ease-in-out forwards;
+  }
+  .cover[data-opening="true"] :is(.mist, .haze) {
+    animation: lift 1.2s 0.38s ease-in forwards;
+  }
+  .cover[data-opening="true"] .moon {
+    animation: illuminate 2s 0.38s ease-in forwards;
+  }
+  .cover[data-opening="true"] .land > div:not(.mist, .haze) {
+    animation: approach 1.4s 1s ease-in forwards;
+  }
+  .cover[data-opening="true"] .near {
+    --depth: 1.38;
+  }
+  .cover[data-opening="true"] .lake {
+    --depth: 1.73;
+  }
+  .cover[data-opening="true"] .shore {
+    --depth: 2.3;
+  }
+  .cover[data-opening="true"] .stag {
+    animation: retreat 1.19s 1.05s ease-in forwards;
+  }
+  .cover[data-opening="true"] .flight {
+    animation: cross 1.5s 0.92s ease-in-out forwards;
+  }
+  @supports (animation-timeline: view()) {
+    .scene:not(.night) .land {
+      view-timeline: --hills;
+    }
+    .backdrop .land > div:not(.mist, .haze, .reflection) {
+      animation: travel linear both;
+      animation-timeline: scroll(root);
+    }
+    .backdrop .lake {
+      --travel: -6%;
+    }
+    .backdrop .shore {
+      --travel: -10%;
+    }
+    .backdrop .branch {
+      animation: travel linear both;
+      animation-timeline: scroll(root);
+      --travel: -14%;
+    }
+    .night .land {
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes travel {
+  to {
+    transform: translateY(var(--travel, -2%)) scale(1.19);
+  }
+}
+@keyframes pan {
+  from {
+    transform: translateY(8%) scale(1.18);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes part {
+  to {
+    transform: translateX(-108%) rotate(-12deg);
+  }
+}
+@keyframes lift {
+  to {
+    transform: scaleX(2.3);
+    opacity: 0;
+  }
+}
+@keyframes illuminate {
+  to {
+    transform: scale(4);
+    box-shadow: 0 0 125px 80px #fffbec;
+  }
+}
+@keyframes approach {
+  to {
+    transform: scale(var(--depth, 1.18));
+  }
+}
+@keyframes retreat {
+  to {
+    transform: translate(95%, 50%) scale(1.6);
+  }
+}
+@keyframes cross {
+  to {
+    transform: translate(95vw, 18vh) rotate(52deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-18%);
+  }
+  to {
+    transform: translateX(17%);
+  }
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.67;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes breathe {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(2.3deg);
+  }
+}
+@keyframes shine {
+  62% {
+    translate: -120%;
+  }
+  90%,
+  100% {
+    translate: 130%;
+  }
+}
+@keyframes flicker {
+  0%,
+  72% {
+    opacity: 0.12;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(12px, -16px);
+  }
+  100% {
+    transform: translate(-13px, -45px);
+  }
+}
+@keyframes migrate {
+  0% {
+    opacity: 0.8;
+  }
+  30%,
+  85% {
+    opacity: 0;
+    transform: translate(-28vw, -9vh) scale(0.62);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(14vw, 4vh);
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+@keyframes flap {
+  to {
+    transform: scaleX(0.26);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  32% {
+    transform: translate(9px, -44px) rotate(28deg);
+  }
+  60% {
+    transform: translate(-13px, -23px) rotate(-15deg);
+  }
+}
