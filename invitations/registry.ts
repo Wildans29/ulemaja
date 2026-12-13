@@ -10,6 +10,7 @@ import { demo as javanese } from "./templates/the-javanese/demo";
 import { demo as pure } from "./templates/pure-celebration/demo";
 import { demo as sacred } from "./templates/sacred-moment/demo";
 import { demo as prince } from "./templates/little-prince/demo";
+import { demo as enchanted } from "./templates/the-enchanted/demo";
 
 export interface CatalogItem {
   id: number;
@@ -96,6 +97,11 @@ export const templates = [
   define(4, pure, 0, "#EAD9D8", "FREE", "Poster ulang tahun bergaya studio grafis: prisma transparan, lipatan lavender, dan spektrum warna untuk satu orbit baru.", loadEditorial, 8),
   define(5, sacred, 79000, "#D9DED1", "PREMIUM", "Undangan aqiqah dengan ritme serambi, kisi geometri, dan lengkung pirus di atas pasir hangat. Sebuah ruang tenang untuk doa keluarga.", loadEditorial, 9),
   define(6, prince, 0, "#D9E1E9", "FREE", "Atlas antariksa untuk syukuran khitanan: planet bercincin, lintasan komet, dan rasi bintang di langit biru malam.", loadEditorial, 10),
+  define(
+    11, enchanted, 129000, "#102C38", "MOONLIGHT · 11",
+    "Di antara pinus berkabut dan pantulan bulan di danau, seekor rusa bertanduk emas membuka kisah cinta dalam ilustrasi berlapis dan alunan piano.",
+    () => import("./templates/the-enchanted/Template"),
+  ),
 ];
 
 const bySlug = new Map(templates.map((template) => [template.slug, template]));

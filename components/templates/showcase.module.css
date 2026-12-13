@@ -20,6 +20,7 @@
   border: 1px solid #fff8; border-radius: 50%; transform: rotate(-22deg);
 }
 .stage[data-template="the-javanese"] { color: #e2c995; background: url("/images/templates/the-javanese/kawung.svg") 0 0/48px 36px, linear-gradient(120deg,#171410,var(--backdrop)); }
+.stage[data-template="the-enchanted"] { color: #f8f3e9; background: linear-gradient(#102c38db,#173f4585),url("/images/templates/the-enchanted/cover.webp") center/cover; }
 .stage::before { inset: 22% -22% 7%; }
 .stage::after { inset: 25% -25% 10%; }
 .edition, .imprint {
