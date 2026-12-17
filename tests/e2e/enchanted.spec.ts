@@ -8,6 +8,7 @@ const sizes = [
   [390, 844],
   [430, 932],
   [768, 1024],
+  [1024, 768],
   [1366, 768],
   [1440, 900],
   [1920, 1080],
@@ -38,6 +39,7 @@ test("Enchanted catalog, opening, music and exit", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/templates");
   await page.getByLabel("Cari desain undangan").fill("The Enchanted");
+  await expect(page.getByText("Menampilkan 1 desain", { exact: true })).toBeVisible();
   await page.getByLabel("Lihat detail The Enchanted").click();
   await expect(page).toHaveURL(/\/templates\/the-enchanted$/);
   await expect(page.getByText(/A Fairytale Beneath the Moonlight/i)).toBeVisible({ timeout: 15000 });
@@ -70,7 +72,7 @@ test("Enchanted catalog, opening, music and exit", async ({ page }) => {
   await expect(page).toHaveURL(/\/templates$/);
   await expect.poll(() => handle!.evaluate((el) => (el as HTMLAudioElement).paused)).toBe(true);
 });
-test("Enchanted nine viewports, decoded photos and gift alignment", async ({ page }, info) => {
+test("Enchanted responsive cover, decoded photos and gift alignment", async ({ page }, info) => {
   await page.goto(path + "?to=Bapak+Wildan");
   await expect(page.locator("[data-showcase=cover]")).toContainText("Bapak Wildan");
   await page.evaluate(() => document.fonts.ready);
@@ -123,6 +125,48 @@ test("Enchanted nine viewports, decoded photos and gift alignment", async ({ pag
     .locator("h1,#mempelai h3,address")
     .evaluateAll((els) => els.forEach((el) => (el.textContent = "NamaYangPanjang".repeat(13))));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+test("layered scenes respond to input and sleep offscreen", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(path);
+  const canvas = page.locator("[data-showcase=cover] [data-moonlit-scene]");
+  await expect(page.locator("body")).toHaveCSS("overflow-y","hidden");
+  await expect(canvas).not.toHaveAttribute("data-paused","");
+  await page.mouse.move(1320,350);
+  await expect.poll(()=>canvas.evaluate(el=>Number(el.style.getPropertyValue("--drift")))).toBeGreaterThan(.4);
+  await expect(page.locator("#rsvp")).toHaveCount(0);
+  await page.locator("[data-open-invitation]").click();
+  await expect(page.locator("#home h1")).toBeFocused();
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>window.scrollBy({top:160,behavior:"instant"}));
+  const heroScene = page.locator("#home > [aria-hidden=true]").first();
+  await expect.poll(()=>heroScene.evaluate(el=>Math.abs(Number(el.style.getPropertyValue("--rise"))))).toBeGreaterThan(.05);
+  await page.locator("#kisah").scrollIntoViewIfNeeded();
+  await expect(heroScene).toHaveAttribute("data-paused","");
+  await expect(page.locator("#kisah svg path[pathLength='1']")).toHaveCount(1);
+  expect(await page.locator("#rsvp,#ucapan,#hadiah").evaluateAll(nodes=>nodes.map(node=>node.id))).toEqual(["rsvp","ucapan","hadiah"]);
+});
+test("opening does not wait for the soundtrack; a guest can cancel buffering and resume", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/music/the-enchanted.mp3", async route => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto(path);
+    await page.locator("[data-open-invitation]").click();
+    await expect(page.locator("#home h1")).toBeFocused();
+    await expect(page.locator("[data-music] [role=status]")).toHaveText("Memuat musik…");
+    await page.getByLabel("Jeda musik").click();
+    await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+    release();
+    await page.getByLabel("Putar musik").click();
+    await expect.poll(() => page.locator("audio").evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+  } finally {
+    release();
+  }
 });
 test("Enchanted calendar, directions, copy actions, gallery and wishes", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

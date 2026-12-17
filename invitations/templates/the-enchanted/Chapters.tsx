@@ -3,7 +3,7 @@ import { Countdown } from "../../shared/Countdown";
 import { EventDetails, VenueMap, GoogleMaps } from "../../shared/EventDetails";
 import { SaveTheDate, LiveStreaming, DressCode, ShareInvitation } from "../../shared/GuestExperience";
 import { Gallery } from "../../shared/Gallery";
-import { Birds, Butterflies, Divider, Photo, type Props } from "./Forest";
+import { Butterflies, Divider, Photo, type Props } from "./Forest";
 import s from "./enchanted.module.css";
 
 export function People({ data }: Props) {
@@ -163,26 +163,32 @@ function StoryArt({ index }: { index: number }) {
           <path d="M74 26L60 12L66 5H82L88 12ZM61 12H88M74 26L68 12L73 5L80 12Z" />
         </svg>
       ) : (
-        <Birds />
+        <svg viewBox="0 0 120 100">
+          <path d="M14 87h92M25 84V44a35 35 0 0 1 70 0v40M31 84V44a29 29 0 0 1 58 0v40M43 82l8-24 9 6 9-6 9 24ZM43 17q-12-11-12-1 0 6 12 1Zm28-4q10-12 13-4 1 6-13 4Z" />
+          <circle cx="52" cy="51" r="5"/><circle cx="68" cy="51" r="5"/>
+        </svg>
       )}
     </div>
   );
 }
 export function Story({ data }: Props) {
   const story = data.loveStory;
-  if (!story?.enabled) return null;
+  if (!story?.enabled || !story.milestones.length) return null;
   const chapters = [...story.milestones].sort((a, b) => a.date.localeCompare(b.date));
+  const route = "M50 0 " + chapters.map((_, i) =>
+    `q${i % 2 ? -38 : 38} 50 0 100`).join(" ");
   return (
     <section id="kisah" className={s.story}>
       <p className={s.kicker}>Once upon a time</p>
       <h2>{story.title}</h2>
       <Divider />
-      <ol>
+      <div className={s.journey}>
+        <svg className={s.trail} aria-hidden="true" viewBox={`0 0 100 ${chapters.length*100}`} preserveAspectRatio="none">
+          <path d={route} pathLength="1" vectorEffect="non-scaling-stroke"/>
+        </svg>
+        <ol>
         {chapters.map((m, i) => (
           <li key={i} className="reveal-on-scroll">
-            <svg className={s.trail} aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path pathLength="1" vectorEffect="non-scaling-stroke" d="M50 0 Q74 50 50 100" />
-            </svg>
             {i === 0 && <Butterflies />}
             {m.image ? (
               <figure>
@@ -202,7 +208,8 @@ export function Story({ data }: Props) {
             </div>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </section>
   );
 }

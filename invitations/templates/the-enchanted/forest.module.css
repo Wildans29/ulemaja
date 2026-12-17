@@ -313,9 +313,10 @@
   opacity: 0.8;
 }
 @media (max-width: 767px) {
-  .fireflies i:nth-child(n + 15) {
-    display: none;
-  }
+  .land .distant { background-image:url("/images/templates/the-enchanted/backgrounds/distant-960.webp"); }
+  .land .near { background-image:url("/images/templates/the-enchanted/backgrounds/near-960.webp"); }
+  .land .lake { background-image:url("/images/templates/the-enchanted/backgrounds/forest-960.webp"); }
+  .land .shore { background-image:url("/images/templates/the-enchanted/backgrounds/shore-960.webp"); }
 }
 @media (min-width: 960px) {
   .backdrop {
@@ -386,6 +387,11 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scene .distant { translate:calc(var(--drift,0)*2px) calc(var(--rise,0)*3px); }
+  .scene .near { translate:calc(var(--drift,0)*4px) calc(var(--rise,0)*6px); }
+  .scene .lake { translate:calc(var(--drift,0)*5px) calc(var(--rise,0)*7px); }
+  .scene .shore, .scene .stag { translate:calc(var(--drift,0)*7px) calc(var(--rise,0)*10px); }
+  .scene .branch { translate:calc(var(--drift,0)*10px) calc(var(--rise,0)*14px); }
   .copy {
     animation: appear 0.85s ease both;
   }
@@ -423,6 +429,7 @@
   .scene[data-paused] * {
     animation-play-state: paused;
   }
+  .stage:has([data-paused]) :is(.flight,.flight i) { animation-play-state:paused; }
   .recipient button:after {
     animation: shine 6s ease infinite;
   }
@@ -487,6 +494,7 @@
     }
   }
 }
+@media(max-width:600px) { .fireflies i:nth-child(n+7) { display:none; } }
 @keyframes travel {
   to {
     transform: translateY(var(--travel, -2%)) scale(1.19);

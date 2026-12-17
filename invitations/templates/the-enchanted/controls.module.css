@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   right: max(0.85rem, env(safe-area-inset-right));
-  bottom: calc(5.4rem + env(safe-area-inset-bottom));
+  bottom: calc(6rem + env(safe-area-inset-bottom));
   border-radius: 3rem;
 }
 .musicToggle,

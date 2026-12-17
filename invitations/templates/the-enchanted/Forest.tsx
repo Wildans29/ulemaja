@@ -1,4 +1,5 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { useSceneryMotion } from "./useSceneryMotion";
 import { dateLabel, type InvitationData, type InvitationImage } from "../../types";
 import { GalleryImage } from "../../shared/Gallery";
 import s from "./enchanted.module.css";
@@ -55,27 +56,7 @@ export function Birds() {
   );
 }
 export function ForestScene({ night = false }: { night?: boolean }) {
-  const layer = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const node = layer.current;
-    if (!node) return;
-    let visible = true;
-    const sync = () => node.toggleAttribute("data-paused", document.hidden || !visible);
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([e]) => {
-            visible = e.isIntersecting;
-            sync();
-          });
-    observer?.observe(node);
-    document.addEventListener("visibilitychange", sync);
-    sync();
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
+  const layer = useSceneryMotion();
   return (
     <div aria-hidden="true" ref={layer} className={`${f.scene} ${night ? f.night : ""}`}>
       <div className={f.rays} />
