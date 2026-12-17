@@ -80,6 +80,11 @@ export function useInvitationMusic(music: InvitationData["music"]) {
         return;
       }
       setNotice("");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        fade.current = 1;
+        el.volume = target.current;
+        return;
+      }
       const start = performance.now();
       const tick = (now: number) => {
         if (token !== generation.current || el.paused) return;

@@ -29,16 +29,43 @@ export default function Template({ data }: Props) {
   const [stage, setStage] = useState<"cover" | "entering" | "open">(v.cover ? "cover" : "open");
   const root = useRef<HTMLElement>(null);
   const music = useRef<MusicHandle>(null);
-  const timer = useRef<number | null>(null);
+  const entering = useRef(false);
   const opened = stage === "open";
   function enter() {
-    if (timer.current !== null) return;
+    if (entering.current) return;
+    entering.current = true;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer.current = window.setTimeout(() => setStage("open"), reduce ? 0 : 2940);
     void music.current?.play();
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (!reduce) setStage("entering");
+    setStage(reduce ? "open" : "entering");
   }
+  useEffect(() => {
+    if (stage !== "entering") return;
+    let timer: number | undefined;
+    let started = 0, remaining = 3180;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    function sync() {
+      if (timer !== undefined) {
+        clearTimeout(timer); timer = undefined;
+        remaining -= performance.now() - started;
+      }
+      root.current?.toggleAttribute("data-suspended",document.hidden);
+      if (reduce.matches) { setStage("open"); return; }
+      if (document.hidden) return;
+      started = performance.now();
+      timer = window.setTimeout(() => { timer = undefined; setStage("open"); }, Math.max(0,remaining));
+    }
+    sync();
+    document.addEventListener("visibilitychange",sync);
+    reduce.addEventListener("change",sync);
+    const el = root.current;
+    return () => {
+      clearTimeout(timer); entering.current = false;
+      el?.removeAttribute("data-suspended");
+      document.removeEventListener("visibilitychange",sync);
+      reduce.removeEventListener("change",sync);
+    };
+  },[stage]);
   useEffect(() => {
     if (opened) {
       const el = root.current;
@@ -49,7 +76,6 @@ export default function Template({ data }: Props) {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
-      if (timer.current !== null) clearTimeout(timer.current);
     };
   }, [opened]);
   const [story, guide] = experienceLinks(data);
@@ -60,9 +86,9 @@ export default function Template({ data }: Props) {
     guide,
     story,
     { id: "galeri", label: "Galeri", show: v.gallery && data.gallery.length },
-    { id: "hadiah", label: "Hadiah", show: !!giftMethods(data) },
     { id: "rsvp", label: "RSVP", show: v.rsvp },
     { id: "ucapan", label: "Ucapan", show: v.guestbook },
+    { id: "hadiah", label: "Hadiah", show: !!giftMethods(data) },
   ].filter((l) => l.show);
   const visible = new Set(links.map((l) => l.id));
   return (
@@ -85,14 +111,15 @@ export default function Template({ data }: Props) {
           <Landscape data={data} />
           <div className={s.pages} data-showcase={opened ? "content" : undefined}>
             {v.hero && <Hero data={data} />}
+            {opened && <>
             <People data={data} />
             {v.countdown && <Clock data={data} />}
             {visible.has("acara") && <Events data={data} />}
             {visible.has("panduan") && <Guide data={data} />}
             {visible.has("kisah") && <Story data={data} />}
             {visible.has("galeri") && <Album data={data} />}
-            {visible.has("hadiah") && <Gifts data={data} />}
             <Letters data={data} />
+            {visible.has("hadiah") && <Gifts data={data} />}
             {(v.closing || v.branding) && (
               <InvitationFooter className={s.closing}>
                 {v.closing && (
@@ -118,6 +145,7 @@ export default function Template({ data }: Props) {
                 <Link href="/templates">Kembali ke koleksi</Link>
               </InvitationFooter>
             )}
+            </>}
           </div>
         </div>
       )}

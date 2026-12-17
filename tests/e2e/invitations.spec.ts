@@ -7,12 +7,14 @@ const widths = [320,360,375,390,430,768,1024,1440,1920];
 
 async function fits(page:Page) {
   // Measure after resize handlers and the following layout have both run.
-  const {content,viewport} = await page.evaluate(async()=>{
+  const {content,viewport,overflow} = await page.evaluate(async()=>{
     await document.fonts.ready;
     await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
-    return {content:document.documentElement.scrollWidth,viewport:innerWidth};
+    const content = document.documentElement.scrollWidth;
+    const overflow = content > innerWidth ? [...document.querySelectorAll("main *")].filter(el=>el.getBoundingClientRect().right>innerWidth).slice(0,12).map(el=>`${el.tagName}.${el.getAttribute("class")}`) : [];
+    return {content,viewport:innerWidth,overflow};
   });
-  expect(content,`Horizontal overflow at ${viewport}px`).toBeLessThanOrEqual(viewport);
+  expect(content,`Horizontal overflow at ${viewport}px: ${overflow.join(", ")}`).toBeLessThanOrEqual(viewport);
 }
 
 test.beforeEach(async ({page})=>{

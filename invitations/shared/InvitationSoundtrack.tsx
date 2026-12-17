@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useImperativeHandle } from "react";
+import { forwardRef, useImperativeHandle, useState } from "react";
 import type { InvitationData } from "../types";
 import { useInvitationMusic } from "./useInvitationMusic";
 export type MusicHandle = { play: () => Promise<void> };
@@ -8,6 +8,7 @@ export const InvitationSoundtrack = forwardRef<
   { music: InvitationData["music"]; opened: boolean; styles: Record<string, string> }
 >(function InvitationSoundtrack({ music, opened, styles: s }, ref) {
   const engine = useInvitationMusic(music);
+  const [buffering, setBuffering] = useState(false);
   useImperativeHandle(ref, () => ({ play: engine.play }), [engine.play]);
   if (!music.src || music.enabled === false) return null;
   return (
@@ -16,14 +17,18 @@ export const InvitationSoundtrack = forwardRef<
         ref={engine.audio}
         src={music.src}
         loop={music.loop}
-        preload="metadata"
-        onPlay={() => engine.setPlaying(true)}
+        preload="none"
+        onPlay={() => setBuffering(true)}
+        onWaiting={() => setBuffering(!engine.audio.current?.paused)}
+        onPlaying={() => { setBuffering(false); engine.setPlaying(true); }}
         onPause={() => {
+          setBuffering(false);
           engine.cancel();
           engine.setPlaying(false);
         }}
-        onEnded={() => engine.setPlaying(false)}
+        onEnded={() => { setBuffering(false); engine.setPlaying(false); }}
         onError={() => {
+          setBuffering(false);
           engine.cancel();
           engine.setPlaying(false);
           engine.setNotice("File musik tidak tersedia.");
@@ -34,13 +39,13 @@ export const InvitationSoundtrack = forwardRef<
           <button
             type="button"
             className={s.musicToggle}
-            aria-label={engine.playing ? "Jeda musik" : "Putar musik"}
-            aria-pressed={engine.playing}
-            onClick={() => (engine.playing ? engine.pause() : void engine.play())}
+            aria-label={engine.playing || buffering ? "Jeda musik" : "Putar musik"}
+            aria-pressed={engine.playing || buffering}
+            onClick={() => (buffering ? engine.audio.current?.pause() : engine.playing ? engine.pause() : void engine.play())}
           >
-            <i className={`${s.disc} ${engine.playing ? s.spinning : ""}`} aria-hidden="true" />
+            <i className={`${s.disc} ${engine.playing && !buffering ? s.spinning : ""}`} aria-hidden="true" />
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-              <path d={engine.playing ? "M3 2h2v8H3zm4 0h2v8H7z" : "M3 1l8 5-8 5z"} />
+              <path d={engine.playing || buffering ? "M3 2h2v8H3zm4 0h2v8H7z" : "M3 1l8 5-8 5z"} />
             </svg>
           </button>
           <details
@@ -85,10 +90,10 @@ export const InvitationSoundtrack = forwardRef<
                   />
                 </label>
               )}
-              <small>{engine.playing ? "Sedang diputar" : "Musik dijeda"}</small>
+              <small>{buffering ? "Memuat musik…" : engine.playing ? "Sedang diputar" : "Musik dijeda"}</small>
             </div>
           </details>
-          <span role="status">{engine.notice}</span>
+          <span role="status">{engine.notice || (buffering ? "Memuat musik…" : "")}</span>
         </div>
       )}
     </>

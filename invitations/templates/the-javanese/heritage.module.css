@@ -40,6 +40,7 @@
   --line: 1px solid #a17b3c88;
   position: relative;
   min-height: 100svh;
+  overflow-x: clip;
   overflow-wrap: anywhere;
   text-align: center;
   color: var(--java-teak);
@@ -410,6 +411,7 @@
 }
 .portraits figure {
   width: min(65vw, 18rem);
+  max-width: 100%;
   aspect-ratio: 412/588;
   margin: 0 auto 2.25rem;
   border-radius: 50% 50% 1rem 1rem/34% 34% 1rem 1rem;
